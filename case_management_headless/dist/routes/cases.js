@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const caseController_1 = require("../api/caseController");
+const router = (0, express_1.Router)();
+router.post('/deploy', caseController_1.deployCaseDefinition);
+router.post('/instance', caseController_1.createCaseInstance);
+router.get('/instance/:id', caseController_1.getCaseInstance);
+router.post('/tasks/:planItemId/transition', caseController_1.transitionTask);
+router.get('/instance/:id/history', caseController_1.getCaseHistory);
+exports.default = router;

@@ -1,0 +1,89 @@
+## System Architecture Overview
+Adding an audit log layer ensures full traceability for regulatory compliance, which is a key requirement for standard CMMN 1.1 setups. Every state transition, data adjustment, or lifecycle event will be recorded in a dedicated table, isolated strictly by tenant.
+
+   [ State Transition Call ] ──> Validates & Updates PlanItemInstance
+              │
+              ├── (Same DB Transaction)
+              ▼
+   [ Create Audit Log Entry ] ──> Captures Tenant, Case, Item, Old/New State, Timestamp
+
+------------------------------
+## Step 1: Updated JSON-Native Schema with Audit Logging
+This prompt updates the database blueprint to include the tenant-isolated historical tracking table.
+## 🤖 Claude Code Prompt: Schema with Audit Logs
+
+Create a TypeScript project structure for a headless multi-tenant JSON-driven case management system.
+1. Initialize package.json with dependencies for Express, Prisma, TypeScript, and dotenv.
+2. Create a Prisma schema utilizing row-level tenant isolation. Include:
+   - Tenant (id, name, createdAt)
+   - CaseDefinition (id, tenantId, key, version, jsonDefinition [Json])
+   - CaseInstance (id, tenantId, caseDefinitionId, state [ACTIVE, SUSPENDED, COMPLETED, TERMINATED], caseFileItems [Json])
+   - PlanItemInstance (id, tenantId, caseInstanceId, elementId, elementType [TASK, STAGE, MILESTONE], state [AVAILABLE, ENABLED, ACTIVE, COMPLETED, DISABLED, TERMINATED])
+   - CaseAuditLog (id, tenantId, caseInstanceId, planItemInstanceId [optional], action [e.g., TRANSITION, DATA_MUTATION], oldState [optional], newState [optional], payload [Json for dynamic changes], triggeredBy [string], createdAt)
+3. Ensure 'jsonDefinition' is structured to hold tasks, stages, and criteria rules without XML wrappers.
+4. Generate the Prisma client and create a connection utility.
+
+------------------------------
+## Step 2: Tenant Context & Request Isolation
+This establishes the request runtime boundary to ensure audit records can never bleed between distinct customer spaces.
+## 🤖 Claude Code Prompt: Context Middleware
+
+Write an Express middleware and context provider for multi-tenancy.
+1. Create a `TenantContext` utility using 'async_hooks' (AsyncLocalStorage) to store the current tenantId and current userId/actor string.
+2. Write an Express middleware that extracts the 'X-Tenant-ID' and 'X-User-ID' headers, validates them, and binds them to the AsyncLocalStorage context.
+3. Implement a data repository layer that automatically reads the active tenantId from the context and applies it as a strict filter to all Prisma queries, including audit writes.
+
+------------------------------
+## Step 3: Audited Engine Core & State Transitions
+This prompt updates the state machine to force database writes and audit additions into single, atomic database transactions.
+## 🤖 Claude Code Prompt: Audited Engine State Machine
+
+Implement the core CMMN 1.1 plan item lifecycle engine in TypeScript with transactional logging.
+1. Create a service `PlanItemEngine` that handles lifecycle transitions for PlanItemInstances.
+2. Implement methods for these exact CMMN transitions: enable(), start(), complete(), and terminate().
+3. Enforce strict validation rules: throw errors if a transition violates the standard CMMN lifecycle.
+4. Wrap the state update and the CaseAuditLog creation inside a single Prisma transaction (`$transaction`). 
+5. Automatically populate the audit log with the tenantId and triggeredBy info from the current TenantContext.
+
+------------------------------
+## Step 4: JSON Sentry Evaluation Engine
+When a plan item transitions, dependencies are checked across peer instances. If automated transitions occur, they must generate separate audit logs noting they were system-triggered.
+## 🤖 Claude Code Prompt: Criteria Evaluator & System Audits
+
+Add a JSON-driven Sentry evaluation listener to the case engine.
+1. When a PlanItemInstance completes, trigger an internal evaluation function `evaluateSentries(caseInstanceId)`.
+2. This function must read the CaseDefinition's `jsonDefinition` to check entry criteria matching this format: 
+   { "entryId": "entry_1", "ifPart": { "sourceElementId": "task_1", "standardEvent": "COMPLETED" } }
+3. If conditions match peer database states, transition the target item from AVAILABLE to ENABLED.
+4. Execute this automated transition within an audited transaction, specifying "SYSTEM" as the `triggeredBy` actor in the audit log.
+
+------------------------------
+## Step 5: Headless REST API Integration with Audit Feeds
+Expose clean routes to drive the case file state and fetch the execution timeline for any case instance.
+## 🤖 Claude Code Prompt: API Layer with History Feed
+
+Create headless HTTP REST API routes and controllers.
+1. Implement POST /api/cases/deploy - Accepts a raw JSON CaseDefinition payload.
+2. Implement POST /api/cases/instance - Starts a new CaseInstance, generating initial AVAILABLE PlanItemInstances and an initialization audit log.
+3. Implement GET /api/cases/instance/:id - Fetches the active status tree of a case and its runtime data variables.
+4. Implement POST /api/cases/tasks/:planItemId/transition - Triggers an explicit manual action (e.g., action: "start" or "complete") on a specific plan item.
+5. Implement GET /api/cases/instance/:id/history - Returns a chronological list of CaseAuditLog records for that case instance.
+6. Protect all endpoints using the multi-tenant context validation middleware.
+
+------------------------------
+## Complete Verification Setup
+Once Claude Code completes the file generation, pass it this configuration to run integration tests ensuring tenant and audit isolation work correctly:
+
+Generate a comprehensive Jest integration test suite. 
+1. Mock the 'X-Tenant-ID' and 'X-User-ID' headers.
+2. Create Tenant A and Tenant B. Deploy the same case definition JSON to both.
+3. Instantiate a case for Tenant A, move a task to ACTIVE, and then COMPLETED.
+4. Assert that Tenant A's audit history contains exactly 3 entries (INIT, START, COMPLETE) with the correct user ID.
+5. Assert that a GET request from Tenant B to read Tenant A's audit timeline returns a 404 or 403 Forbidden error.
+
+To optimize the query performance of your audit log timeline as your system scales, let me know:
+
+* Do you expect your audit logs to be read-heavy (e.g., users viewing timelines constantly) or write-heavy (purely for regulatory logging)?
+* Would you like the audit logs to track granular diffs of the caseFileItems data structure, or is flat tracking sufficient?
+
+

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "case-management": {
+      "command": "node",
+      "args": ["dist/mcp-server.js"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "DATABASE_URL": "${env:DATABASE_URL}"
+      }
+    }
+  }
+}

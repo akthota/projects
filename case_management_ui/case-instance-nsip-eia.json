@@ -1,0 +1,216 @@
+{
+  "project": {
+    "reference": "NSIP-2026-00312",
+    "name": "Avon Estuary Tidal Energy Array",
+    "type": "Nationally Significant Infrastructure Project",
+    "category": "Renewable Energy – Tidal Stream",
+    "thresholdBasis": "Planning Act 2008, Section 15 – Offshore Generating Stations",
+    "estimatedCapacityMW": 320,
+    "estimatedCostGBP": 1850000000,
+    "submittedDate": "2026-03-01",
+    "targetDecisionDate": "2027-09-30",
+    "status": "Pre-Application"
+  },
+  "applicant": {
+    "organisationName": "Avon Tidal Energy Ltd",
+    "companyNumber": "14872910",
+    "contactName": "Dr Rachel Ashworth",
+    "jobTitle": "Director of Planning and Consenting",
+    "email": "r.ashworth@avonenergy.co.uk",
+    "phone": "0117 900 4421",
+    "address": {
+      "line1": "6th Floor, Temple Quay House",
+      "line2": "2 The Square",
+      "town": "Bristol",
+      "county": "Avon",
+      "postcode": "BS1 6PN"
+    },
+    "agent": {
+      "firm": "Barton Willmore Environmental LLP",
+      "contactName": "Marcus Fielding",
+      "email": "m.fielding@bartonwillmore.co.uk",
+      "phone": "0117 930 7870"
+    }
+  },
+  "site": {
+    "name": "Avon Estuary – Portishead to Clevedon Offshore Zone",
+    "onshoreGridConnection": "National Grid substation, Portishead Industrial Estate, BS20 7XA",
+    "offshoreExtentKm2": 47.3,
+    "nearestSettlement": "Portishead",
+    "localPlanningAuthorities": [
+      "North Somerset Council",
+      "Bristol City Council",
+      "South Gloucestershire Council"
+    ],
+    "devolved": false,
+    "coordinates": {
+      "centroidLatitude": 51.492,
+      "centroidLongitude": -2.831,
+      "projectionSystem": "WGS84"
+    },
+    "environmentalDesignations": [
+      { "type": "SSSI", "name": "Severn Estuary SSSI", "distanceM": 0, "withinBoundary": true },
+      { "type": "SAC", "name": "Severn Estuary SAC", "distanceM": 0, "withinBoundary": true },
+      { "type": "SPA", "name": "Severn Estuary SPA", "distanceM": 0, "withinBoundary": true },
+      { "type": "Ramsar", "name": "Severn Estuary Ramsar", "distanceM": 0, "withinBoundary": true },
+      { "type": "MCZ", "name": "Bridgwater Bay MCZ", "distanceM": 3200, "withinBoundary": false }
+    ],
+    "floodZone": "3b – Functional Floodplain (tidal)",
+    "tidalRangeM": 12.3,
+    "note": "Site falls within one of the highest tidal range estuaries in the world. HRA Appropriate Assessment is mandatory."
+  },
+  "proposal": {
+    "description": "Installation, operation, and maintenance of up to 64 tidal stream turbine units on the seabed of the Avon Estuary, together with subsea inter-array cabling, two offshore substation platforms, onshore cable landfall works at Portishead, underground cable corridor (approx. 4.2km) to grid connection point, and associated infrastructure.",
+    "turbines": {
+      "maxUnits": 64,
+      "unitCapacityMW": 5,
+      "totalInstalledCapacityMW": 320,
+      "hubDiameterM": 20,
+      "fixingType": "Gravity-based monopile foundation",
+      "maintenanceVesselBerth": "Portishead Marina"
+    },
+    "operationalLifeYears": 35,
+    "constructionDurationMonths": 36,
+    "constructionPhases": [
+      { "phase": 1, "units": 16, "startYear": 2028, "endYear": 2029 },
+      { "phase": 2, "units": 24, "startYear": 2029, "endYear": 2030 },
+      { "phase": 3, "units": 24, "startYear": 2030, "endYear": 2031 }
+    ],
+    "annualGenerationGWh": 1100,
+    "homesEquivalent": 390000
+  },
+  "eia": {
+    "screeningRequired": false,
+    "screeningExemptionReason": "Project exceeds 100MW threshold – EIA mandatory under Schedule 1 of the Infrastructure Planning (EIA) Regulations 2017",
+    "scopingOpinionRequested": true,
+    "scopingOpinionDate": null,
+    "scopingOpinionRef": null,
+    "environmentalStatementStatus": "In preparation",
+    "topics": [
+      { "topic": "Marine ecology and benthic habitat", "leadConsultant": "Cefas", "status": "Survey ongoing" },
+      { "topic": "Ornithology and bird strike", "leadConsultant": "WWT Consulting", "status": "Survey ongoing" },
+      { "topic": "Marine mammals (cetaceans and seals)", "leadConsultant": "SMRU Ltd", "status": "Survey complete" },
+      { "topic": "Hydrodynamics and sediment transport", "leadConsultant": "HR Wallingford", "status": "Modelling in progress" },
+      { "topic": "Landscape and visual impact (onshore)", "leadConsultant": "In-house", "status": "Baseline complete" },
+      { "topic": "Noise and vibration (construction and operational)", "leadConsultant": "Arup", "status": "Assessment in progress" },
+      { "topic": "Socio-economic and tourism", "leadConsultant": "Oxford Economics", "status": "Not started" },
+      { "topic": "Cultural heritage and seabed archaeology", "leadConsultant": "Wessex Archaeology", "status": "Survey complete" },
+      { "topic": "Traffic and transport (onshore construction)", "leadConsultant": "WSP", "status": "Not started" },
+      { "topic": "Flood risk and coastal geomorphology", "leadConsultant": "JBA Consulting", "status": "Not started" }
+    ]
+  },
+  "habitats_regulations_assessment": {
+    "hra_required": true,
+    "reason": "Project site overlaps with Severn Estuary SAC, SPA and Ramsar. Likely significant effect on qualifying features.",
+    "competentAuthority": "Planning Inspectorate (on behalf of Secretary of State)",
+    "appropriateAssessmentRequired": true,
+    "mitigationMeasures": [
+      "Acoustic deterrent devices during piling works",
+      "Seasonal construction restrictions (April–August excluded for bird breeding season)",
+      "Eel and lamprey migration windows respected",
+      "Real-time cetacean monitoring with shutdown protocol"
+    ],
+    "naturalEnglandConsultationDate": null
+  },
+  "consultation": {
+    "s42_prescribed_consultees": [
+      { "body": "Environment Agency", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Natural England", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Marine Management Organisation", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Historic England", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Civil Aviation Authority", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Trinity House", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "North Somerset Council", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Bristol City Council", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Highways England", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Ministry of Defence (DIO)", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Network Rail", "notificationDate": null, "responseDeadline": null, "responseReceived": false },
+      { "body": "Ofcom", "notificationDate": null, "responseDeadline": null, "responseReceived": false }
+    ],
+    "s47_public_consultation": {
+      "consultationPeriodDays": 28,
+      "startDate": null,
+      "endDate": null,
+      "responsesReceived": 0,
+      "publicExhibitions": [
+        { "location": "Portishead Town Hall", "date": null },
+        { "location": "Clevedon Community Centre", "date": null },
+        { "location": "Online webinar", "date": null }
+      ]
+    },
+    "s48_newspaper_notice": {
+      "publications": ["Bristol Post", "Somerset County Gazette", "London Gazette"],
+      "publicationDate": null
+    },
+    "consultationReportStatus": "Not started"
+  },
+  "dco_application": {
+    "applicationRef": null,
+    "submissionDate": null,
+    "acceptanceDecision": null,
+    "acceptanceDate": null,
+    "examiningAuthorityPanel": null,
+    "preliminaryMeetingDate": null,
+    "examinationStartDate": null,
+    "examinationCloseDate": null,
+    "recommendationDeadline": null,
+    "decisionDeadline": null,
+    "decisionOutcome": null,
+    "dcoGrantedDate": null,
+    "dcoReference": null
+  },
+  "compulsory_acquisition": {
+    "required": true,
+    "landParcels": [
+      { "parcelRef": "CA-001", "description": "Cable corridor easement – agricultural land", "owner": "Portbury Farms Ltd", "area_m2": 18400, "acquired": false },
+      { "parcelRef": "CA-002", "description": "Onshore substation compound", "owner": "North Somerset Council", "area_m2": 2200, "acquired": false },
+      { "parcelRef": "CA-003", "description": "Marine access track and laydown area", "owner": "Port of Bristol Authority", "area_m2": 5600, "acquired": false }
+    ],
+    "totalAffectedParcels": 3,
+    "statementOfReasonsStatus": "In preparation"
+  },
+  "grid_connection": {
+    "networkOperator": "National Grid Electricity Transmission",
+    "connectionType": "Transmission – 400kV",
+    "offerReceived": false,
+    "offerRef": null,
+    "offerAcceptanceDate": null,
+    "connectionPoint": "Portishead Grid Substation, BS20 7XA",
+    "anticipatedEnergyExportStartYear": 2029
+  },
+  "programme": {
+    "milestones": [
+      { "id": "milestone_pre_application_complete", "name": "Pre-Application Complete", "targetDate": "2026-12-01", "achieved": false },
+      { "id": "milestone_application_accepted", "name": "Application Accepted", "targetDate": "2027-01-15", "achieved": false },
+      { "id": "milestone_examination_ready", "name": "Examination Commenced", "targetDate": "2027-03-01", "achieved": false },
+      { "id": "milestone_examination_closed", "name": "Examination Closed", "targetDate": "2027-09-01", "achieved": false },
+      { "id": "milestone_recommendation_submitted", "name": "Recommendation to SoS", "targetDate": "2027-12-01", "achieved": false },
+      { "id": "milestone_dco_granted", "name": "DCO Granted", "targetDate": "2028-03-01", "achieved": false },
+      { "id": "milestone_construction_ready", "name": "Construction Authorised", "targetDate": "2028-06-01", "achieved": false }
+    ]
+  },
+  "caseworker": {
+    "planningInspectorateLead": "TBC",
+    "applicantPlanninglead": "Dr Rachel Ashworth",
+    "defraLead": "Jonathan Payne",
+    "defraTeam": "Marine and Coastal Planning",
+    "internalCaseRef": "DEFRA-NSIP-2026-0047"
+  },
+  "documents": [
+    { "ref": "DOC-001", "title": "Project Notification Letter", "type": "Correspondence", "submitted": true, "date": "2026-03-01" },
+    { "ref": "DOC-002", "title": "EIA Scoping Report", "type": "Technical Report", "submitted": false, "date": null },
+    { "ref": "DOC-003", "title": "Preliminary Ecological Appraisal", "type": "Technical Report", "submitted": true, "date": "2026-02-14" },
+    { "ref": "DOC-004", "title": "Marine Mammal Survey – Year 1", "type": "Survey Report", "submitted": true, "date": "2026-01-30" },
+    { "ref": "DOC-005", "title": "Seabed Archaeology Desk-Based Assessment", "type": "Heritage Report", "submitted": true, "date": "2026-02-28" },
+    { "ref": "DOC-006", "title": "Draft Statement of Community Consultation (SoCC)", "type": "Consultation Document", "submitted": false, "date": null },
+    { "ref": "DOC-007", "title": "Environmental Statement – Volume 1 (Non-Technical Summary)", "type": "EIA Document", "submitted": false, "date": null },
+    { "ref": "DOC-008", "title": "Environmental Statement – Volume 2 (Main Assessment)", "type": "EIA Document", "submitted": false, "date": null },
+    { "ref": "DOC-009", "title": "Environmental Statement – Volume 3 (Technical Appendices)", "type": "EIA Document", "submitted": false, "date": null },
+    { "ref": "DOC-010", "title": "Draft Development Consent Order", "type": "Legal Instrument", "submitted": false, "date": null },
+    { "ref": "DOC-011", "title": "Explanatory Memorandum to DCO", "type": "Legal Instrument", "submitted": false, "date": null },
+    { "ref": "DOC-012", "title": "Funding Statement", "type": "Financial", "submitted": false, "date": null },
+    { "ref": "DOC-013", "title": "Consultation Report", "type": "Consultation Document", "submitted": false, "date": null },
+    { "ref": "DOC-014", "title": "Statement of Reasons (Compulsory Acquisition)", "type": "Legal Document", "submitted": false, "date": null },
+    { "ref": "DOC-015", "title": "Habitats Regulations Assessment Report", "type": "Technical Report", "submitted": false, "date": null }
+  ]
+}

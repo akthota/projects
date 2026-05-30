@@ -1,0 +1,663 @@
+{
+  "name": "Nationally Significant Infrastructure Project – EIA Development Consent Order",
+  "planItems": [
+    {
+      "id": "task_project_notification",
+      "name": "Submit Project Notification to Planning Inspectorate",
+      "elementType": "TASK"
+    },
+    {
+      "id": "task_scoping_request",
+      "name": "Submit EIA Scoping Request",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_scoping_after_notification",
+          "ifPart": { "sourceElementId": "task_project_notification", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_scoping_opinion",
+      "name": "Receive Scoping Opinion from Planning Inspectorate",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_opinion_after_scoping",
+          "ifPart": { "sourceElementId": "task_scoping_request", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_statutory_consultation_s42",
+      "name": "Section 42 Statutory Consultation with Prescribed Consultees",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_s42_after_scoping",
+          "ifPart": { "sourceElementId": "task_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_public_consultation_s47",
+      "name": "Section 47 Public Consultation",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_s47_after_scoping",
+          "ifPart": { "sourceElementId": "task_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_local_authority_notification_s48",
+      "name": "Section 48 Local Authority and Newspaper Notification",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_s48_after_scoping",
+          "ifPart": { "sourceElementId": "task_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_consultation_report",
+      "name": "Prepare Consultation Report (Summary of Responses)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_report_after_s42",
+          "ifPart": { "sourceElementId": "task_statutory_consultation_s42", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_report_after_s47",
+          "ifPart": { "sourceElementId": "task_public_consultation_s47", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_design_refinement",
+      "name": "Design Refinement and Scheme Finalisation",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_design_after_consultation",
+          "ifPart": { "sourceElementId": "task_consultation_report", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_environmental_statement_draft",
+      "name": "Prepare Draft Environmental Statement",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_es_after_design",
+          "ifPart": { "sourceElementId": "task_design_refinement", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_habitats_regulations_screening",
+      "name": "Habitats Regulations Assessment – Appropriate Assessment Screening",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_hra_after_design",
+          "ifPart": { "sourceElementId": "task_design_refinement", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_water_framework_directive_assessment",
+      "name": "Water Framework Directive (WFD) Compliance Assessment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_wfd_after_design",
+          "ifPart": { "sourceElementId": "task_design_refinement", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_transport_assessment",
+      "name": "Transport Assessment and Travel Plan",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_transport_after_design",
+          "ifPart": { "sourceElementId": "task_design_refinement", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_flood_risk_assessment",
+      "name": "Flood Risk Assessment and Drainage Strategy",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_fra_after_design",
+          "ifPart": { "sourceElementId": "task_design_refinement", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_socioeconomic_assessment",
+      "name": "Socio-Economic Impact Assessment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_socio_after_design",
+          "ifPart": { "sourceElementId": "task_design_refinement", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_es_finalise",
+      "name": "Finalise Environmental Statement and All Technical Annexes",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_es_final_after_draft",
+          "ifPart": { "sourceElementId": "task_environmental_statement_draft", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_final_after_hra",
+          "ifPart": { "sourceElementId": "task_habitats_regulations_screening", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_final_after_wfd",
+          "ifPart": { "sourceElementId": "task_water_framework_directive_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_final_after_transport",
+          "ifPart": { "sourceElementId": "task_transport_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_final_after_flood",
+          "ifPart": { "sourceElementId": "task_flood_risk_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_final_after_socio",
+          "ifPart": { "sourceElementId": "task_socioeconomic_assessment", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_pre_application_complete",
+      "name": "Milestone: Pre-Application Complete",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_preapp",
+          "ifPart": { "sourceElementId": "task_es_finalise", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_dco_application_submit",
+      "name": "Submit Development Consent Order (DCO) Application to Planning Inspectorate",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_submit_after_preapp",
+          "ifPart": { "sourceElementId": "milestone_pre_application_complete", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_acceptance_checklist",
+      "name": "Planning Inspectorate Acceptance Checklist Review (28-day period)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_checklist_after_submit",
+          "ifPart": { "sourceElementId": "task_dco_application_submit", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_acceptance_decision",
+      "name": "Acceptance Decision (Accept or Reject Application)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_decision_after_checklist",
+          "ifPart": { "sourceElementId": "task_acceptance_checklist", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_notify_interested_parties",
+      "name": "Notify Interested Parties of Acceptance and Registration Deadline",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_notify_after_decision",
+          "ifPart": { "sourceElementId": "task_acceptance_decision", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_application_accepted",
+      "name": "Milestone: Application Accepted",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_accepted",
+          "ifPart": { "sourceElementId": "task_notify_interested_parties", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_interested_party_registration",
+      "name": "Interested Party Registration Period (30 days)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_registration_after_acceptance",
+          "ifPart": { "sourceElementId": "milestone_application_accepted", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_appoint_examining_authority",
+      "name": "Appoint Examining Authority (Inspector Panel)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_appoint_after_acceptance",
+          "ifPart": { "sourceElementId": "milestone_application_accepted", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_preliminary_meeting",
+      "name": "Preliminary Meeting with Interested Parties",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_pm_after_registration",
+          "ifPart": { "sourceElementId": "task_interested_party_registration", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_pm_after_appoint",
+          "ifPart": { "sourceElementId": "task_appoint_examining_authority", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_rule6_letter",
+      "name": "Issue Rule 6 Letter (Examination Timetable and Procedure)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_rule6_after_pm",
+          "ifPart": { "sourceElementId": "task_preliminary_meeting", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_adequacy_of_consultation",
+      "name": "Adequacy of Consultation Assessment by Examining Authority",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_aoc_after_pm",
+          "ifPart": { "sourceElementId": "task_preliminary_meeting", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_examination_ready",
+      "name": "Milestone: Examination Ready to Commence",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_exam_ready",
+          "ifPart": { "sourceElementId": "task_rule6_letter", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_written_representations_round1",
+      "name": "Written Representations – Round 1 (Initial Statements of Case)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_wr1_after_exam_start",
+          "ifPart": { "sourceElementId": "milestone_examination_ready", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_issue_specific_hearing_1",
+      "name": "Issue Specific Hearing 1 – EIA and Habitats",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_ish1_after_wr1",
+          "ifPart": { "sourceElementId": "task_written_representations_round1", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_issue_specific_hearing_2",
+      "name": "Issue Specific Hearing 2 – Transport and Highways",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_ish2_after_wr1",
+          "ifPart": { "sourceElementId": "task_written_representations_round1", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_issue_specific_hearing_3",
+      "name": "Issue Specific Hearing 3 – Flood Risk and Drainage",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_ish3_after_wr1",
+          "ifPart": { "sourceElementId": "task_written_representations_round1", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_issue_specific_hearing_4",
+      "name": "Issue Specific Hearing 4 – Socio-Economic and Land Use",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_ish4_after_wr1",
+          "ifPart": { "sourceElementId": "task_written_representations_round1", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_open_floor_hearing",
+      "name": "Open Floor Hearing – All Interested Parties",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_ofh_after_ish1",
+          "ifPart": { "sourceElementId": "task_issue_specific_hearing_1", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_ofh_after_ish2",
+          "ifPart": { "sourceElementId": "task_issue_specific_hearing_2", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_ofh_after_ish3",
+          "ifPart": { "sourceElementId": "task_issue_specific_hearing_3", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_ofh_after_ish4",
+          "ifPart": { "sourceElementId": "task_issue_specific_hearing_4", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_written_representations_round2",
+      "name": "Written Representations – Round 2 (Responses to Hearings)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_wr2_after_ofh",
+          "ifPart": { "sourceElementId": "task_open_floor_hearing", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_compulsory_acquisition_hearing",
+      "name": "Compulsory Acquisition Hearing",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_ca_after_wr2",
+          "ifPart": { "sourceElementId": "task_written_representations_round2", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_deadline_documents_final",
+      "name": "Final Deadline – Submission of All Outstanding Documents",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_final_docs_after_ca",
+          "ifPart": { "sourceElementId": "task_compulsory_acquisition_hearing", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_examining_authority_questions",
+      "name": "Examining Authority Post-Hearing Questions (Rule 17)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_r17_after_final",
+          "ifPart": { "sourceElementId": "task_deadline_documents_final", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_examination_closed",
+      "name": "Milestone: Examination Closed",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_exam_closed",
+          "ifPart": { "sourceElementId": "task_examining_authority_questions", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_draft_recommendation_report",
+      "name": "Draft Examining Authority Recommendation Report",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_draft_rec_after_exam_closed",
+          "ifPart": { "sourceElementId": "milestone_examination_closed", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_legal_qa_recommendation",
+      "name": "Legal Quality Assurance of Recommendation Report",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_legal_qa_after_draft",
+          "ifPart": { "sourceElementId": "task_draft_recommendation_report", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_submit_recommendation_to_sos",
+      "name": "Submit Recommendation Report to Secretary of State",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_submit_rec_after_qa",
+          "ifPart": { "sourceElementId": "task_legal_qa_recommendation", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_recommendation_submitted",
+      "name": "Milestone: Recommendation Submitted to Secretary of State",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_rec_submitted",
+          "ifPart": { "sourceElementId": "task_submit_recommendation_to_sos", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_sos_consideration",
+      "name": "Secretary of State Consideration of Report and Representations",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_sos_after_rec",
+          "ifPart": { "sourceElementId": "milestone_recommendation_submitted", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_draft_dco_order",
+      "name": "Draft Development Consent Order (DCO) Instrument",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_draft_dco_after_sos",
+          "ifPart": { "sourceElementId": "task_sos_consideration", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_dco_legal_review",
+      "name": "DCO Legal and Parliamentary Counsel Review",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_legal_review_after_draft_dco",
+          "ifPart": { "sourceElementId": "task_draft_dco_order", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_ministerial_sign_off",
+      "name": "Ministerial Sign-Off and Decision Letter",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_minister_after_legal",
+          "ifPart": { "sourceElementId": "task_dco_legal_review", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_publish_decision",
+      "name": "Publish Decision and DCO in London Gazette",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_publish_after_minister",
+          "ifPart": { "sourceElementId": "task_ministerial_sign_off", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_dco_granted",
+      "name": "Milestone: Development Consent Order Granted",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_dco_granted",
+          "ifPart": { "sourceElementId": "task_publish_decision", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_judicial_review_monitoring",
+      "name": "Monitor for Judicial Review Claims (6-week limitation period)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_jr_monitor_after_grant",
+          "ifPart": { "sourceElementId": "milestone_dco_granted", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_notify_local_authorities_decision",
+      "name": "Notify Local Authorities and Statutory Bodies of DCO Grant",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_notify_la_after_grant",
+          "ifPart": { "sourceElementId": "milestone_dco_granted", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_register_dco_land_registry",
+      "name": "Register DCO with HM Land Registry",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_land_reg_after_notify",
+          "ifPart": { "sourceElementId": "task_notify_local_authorities_decision", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_discharge_pre_commencement_conditions",
+      "name": "Discharge Pre-Commencement Requirements and Conditions",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_discharge_after_jr",
+          "ifPart": { "sourceElementId": "task_judicial_review_monitoring", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_environmental_management_plan",
+      "name": "Approve Construction Environmental Management Plan (CEMP)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_cemp_after_discharge",
+          "ifPart": { "sourceElementId": "task_discharge_pre_commencement_conditions", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_biodiversity_net_gain_plan",
+      "name": "Approve Biodiversity Net Gain (BNG) Habitat Management Plan",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_bng_after_discharge",
+          "ifPart": { "sourceElementId": "task_discharge_pre_commencement_conditions", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_construction_ready",
+      "name": "Milestone: Ready to Commence Construction",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_construction_cemp",
+          "ifPart": { "sourceElementId": "task_environmental_management_plan", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_milestone_construction_bng",
+          "ifPart": { "sourceElementId": "task_biodiversity_net_gain_plan", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_milestone_construction_land",
+          "ifPart": { "sourceElementId": "task_register_dco_land_registry", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_case_closed",
+      "name": "Milestone: Case Closed – DCO Live and Construction Authorised",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_case_closed_final",
+          "ifPart": { "sourceElementId": "milestone_construction_ready", "standardEvent": "COMPLETED" }
+        }
+      ]
+    }
+  ]
+}

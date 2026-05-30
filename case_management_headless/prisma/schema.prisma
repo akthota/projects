@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id         String   @id @default(uuid())
+  name       String   @unique
+  createdAt  DateTime @default(now())
+
+  caseDefinitions  CaseDefinition[]
+  caseInstances    CaseInstance[]
+  planItems        PlanItemInstance[]
+  auditLogs        CaseAuditLog[]
+}
+
+model CaseDefinition {
+  id             String   @id @default(uuid())
+  tenantId       String
+  key            String
+  version        Int      @default(1)
+  jsonDefinition Json
+
+  tenant         Tenant         @relation(fields: [tenantId], references: [id])
+  caseInstances  CaseInstance[]
+
+  @@unique([tenantId, key, version])
+  @@index([tenantId])
+}
+
+enum CaseInstanceState {
+  ACTIVE
+  SUSPENDED
+  COMPLETED
+  TERMINATED
+}
+
+model CaseInstance {
+  id               String            @id @default(uuid())
+  tenantId         String
+  caseDefinitionId String
+  state            CaseInstanceState @default(ACTIVE)
+  caseFileItems    Json              @default("{}")
+
+  tenant           Tenant           @relation(fields: [tenantId], references: [id])
+  caseDefinition   CaseDefinition   @relation(fields: [caseDefinitionId], references: [id])
+  planItems        PlanItemInstance[]
+  auditLogs        CaseAuditLog[]
+
+  @@index([tenantId])
+}
+
+enum ElementType {
+  TASK
+  STAGE
+  MILESTONE
+}
+
+enum PlanItemState {
+  AVAILABLE
+  ENABLED
+  ACTIVE
+  COMPLETED
+  DISABLED
+  TERMINATED
+}
+
+model PlanItemInstance {
+  id              String        @id @default(uuid())
+  tenantId        String
+  caseInstanceId  String
+  elementId       String
+  elementType     ElementType
+  state           PlanItemState @default(AVAILABLE)
+
+  tenant          Tenant        @relation(fields: [tenantId], references: [id])
+  caseInstance    CaseInstance  @relation(fields: [caseInstanceId], references: [id])
+  auditLogs       CaseAuditLog[]
+
+  @@index([tenantId])
+  @@index([caseInstanceId])
+}
+
+enum AuditAction {
+  INIT
+  TRANSITION
+  DATA_MUTATION
+}
+
+model CaseAuditLog {
+  id                 String      @id @default(uuid())
+  tenantId           String
+  caseInstanceId     String
+  planItemInstanceId String?
+  action             AuditAction
+  oldState           String?
+  newState           String?
+  payload            Json        @default("{}")
+  triggeredBy        String
+  createdAt          DateTime    @default(now())
+
+  tenant             Tenant           @relation(fields: [tenantId], references: [id])
+  caseInstance       CaseInstance     @relation(fields: [caseInstanceId], references: [id])
+  planItemInstance   PlanItemInstance? @relation(fields: [planItemInstanceId], references: [id])
+
+  @@index([tenantId, caseInstanceId])
+  @@index([createdAt])
+}

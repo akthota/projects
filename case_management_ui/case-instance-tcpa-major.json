@@ -1,0 +1,620 @@
+{
+  "project": {
+    "reference": "TCPA-2026-00194",
+    "name": "Hartwell Riverside Quarter – Mixed-Use Regeneration",
+    "type": "Full Planning Application – Major EIA Development",
+    "tcpaBasis": "Town and Country Planning Act 1990 S.70; Town and Country Planning (Environmental Impact Assessment) Regulations 2017",
+    "localPlanningAuthority": "Midvale Metropolitan Borough Council",
+    "lpaReference": "MBC/2026/0194/MAJOR",
+    "applicationCategory": "Major – More than 10 dwellings or 0.5 hectare; more than 1000m² commercial floorspace",
+    "eiaRequired": true,
+    "eiaSchedule": "Schedule 2, Column 1, Category 10(b) – Urban Development Projects",
+    "status": "Pre-Application",
+    "submittedDate": null,
+    "targetDeterminationDate": null,
+    "statutoryDeterminationPeriodWeeks": 13,
+    "extensionOfTimeAgreed": false
+  },
+  "site": {
+    "address": {
+      "line1": "Former Hartwell Steel Works",
+      "line2": "Canal Road",
+      "town": "Midvale",
+      "county": "West Midlands",
+      "postcode": "MV3 4RW"
+    },
+    "areaHectares": 8.4,
+    "currentUse": "Derelict heavy industrial (steel fabrication) – ceased operations 2019",
+    "proposedUse": "Mixed-use: Residential, Retail, Office, Leisure, Public Open Space",
+    "brownfield": true,
+    "nationallandUseDatabase": "Previously Developed Land",
+    "uprn": "100071842913",
+    "titleNumber": "WM445821",
+    "coordinates": {
+      "easting": 402741,
+      "northing": 286134,
+      "projectionSystem": "OSGB36 / British National Grid"
+    },
+    "localPlanAllocations": [
+      "Policy HS4 – Housing Allocation",
+      "Policy EC2 – Mixed Use Regeneration Corridor",
+      "Policy GI1 – Green Infrastructure Network"
+    ],
+    "conservationArea": false,
+    "listedBuildingsOnSite": false,
+    "nearbyListedBuildings": [
+      { "name": "Hartwell Canal Warehouse", "grade": "II", "distanceM": 85 },
+      { "name": "St Cuthbert's Church Tower", "grade": "II*", "distanceM": 210 }
+    ],
+    "scheduledMonuments": [],
+    "floodZone": "Zone 2 (northern parcel) / Zone 1 (remainder)",
+    "surfaceWaterFloodRisk": "Medium",
+    "environmentalDesignations": [
+      { "type": "Local Wildlife Site", "name": "Hartwell Canal Corridor LWS", "distanceM": 40 },
+      { "type": "Ancient Woodland", "name": "Coppice Wood", "distanceM": 620 }
+    ],
+    "tpOrders": [
+      { "ref": "TPO/MBC/2014/041", "species": "Oak (Quercus robur)", "count": 3, "location": "Southern boundary" }
+    ]
+  },
+  "applicant": {
+    "organisationName": "Hartwell Regeneration Partnership LLP",
+    "companyNumber": "OC419872",
+    "contactName": "Samantha Kerrigan",
+    "jobTitle": "Development Director",
+    "email": "s.kerrigan@hartwellregen.co.uk",
+    "phone": "0121 744 8800",
+    "address": {
+      "line1": "Colmore Gate",
+      "line2": "2 Colmore Row",
+      "town": "Birmingham",
+      "postcode": "B3 2QD"
+    }
+  },
+  "agent": {
+    "firm": "Pegasus Planning Group",
+    "contactName": "Oliver Brindley",
+    "role": "Planning Consultant",
+    "email": "o.brindley@pegasusplanning.co.uk",
+    "phone": "0121 308 9570",
+    "address": {
+      "line1": "Pegasus House",
+      "line2": "Querns Business Centre",
+      "town": "Cirencester",
+      "postcode": "GL7 1YY"
+    }
+  },
+  "proposal": {
+    "description": "Demolition of all existing derelict steel works structures and remediation of contaminated land, followed by phased mixed-use development comprising up to 620 residential dwellings (Class C3), 4,200m² Class E retail and food and beverage, 6,800m² Class E office floorspace, a 1,500m² leisure and community facility (Class F2), associated public realm, canal-side promenade, open space, car and cycle parking, access roads, drainage infrastructure and landscaping.",
+    "phases": [
+      {
+        "phase": 1,
+        "description": "Site clearance, remediation, infrastructure and enabling works",
+        "units": 0,
+        "commercialM2": 0,
+        "startYear": 2027,
+        "endYear": 2028
+      },
+      {
+        "phase": 2,
+        "description": "Residential Blocks A–D (northern parcel) and canal-side promenade",
+        "units": 240,
+        "commercialM2": 1800,
+        "startYear": 2028,
+        "endYear": 2030
+      },
+      {
+        "phase": 3,
+        "description": "Residential Blocks E–H, office campus and leisure centre",
+        "units": 240,
+        "commercialM2": 7300,
+        "startYear": 2030,
+        "endYear": 2032
+      },
+      {
+        "phase": 4,
+        "description": "Residential Blocks I–K, public park and final infrastructure",
+        "units": 140,
+        "commercialM2": 1900,
+        "startYear": 2032,
+        "endYear": 2033
+      }
+    ],
+    "residentialSummary": {
+      "totalUnits": 620,
+      "affordablePercent": 35,
+      "affordableUnits": 217,
+      "affordableTenure": {
+        "socialRent": 130,
+        "sharedOwnership": 87
+      },
+      "marketUnits": 403,
+      "unitMix": {
+        "studio": 40,
+        "oneBed": 155,
+        "twoBed": 245,
+        "threeBed": 140,
+        "fourBedPlus": 40
+      },
+      "accessibleAdaptableUnits": 62,
+      "wheelchairAdaptedUnits": 12
+    },
+    "buildingHeights": {
+      "minStoreys": 4,
+      "maxStoreys": 14,
+      "tallestBlockRef": "Block G – Canalside Tower",
+      "tallestBlockHeightM": 46.2
+    },
+    "parking": {
+      "residentialSpaces": 280,
+      "commercialSpaces": 180,
+      "disabledSpaces": 46,
+      "cycleSpacesResidential": 744,
+      "cycleSpacesCommercial": 120,
+      "evChargingPoints": 94
+    },
+    "greenInfrastructure": {
+      "totalOpenSpaceM2": 18400,
+      "canalPromenadeM": 480,
+      "newTreesPlanted": 214,
+      "greenRoofM2": 3200,
+      "sustainableDrainageFeatures": ["Bioretention planters", "Permeable paving", "Attenuation tanks", "Green roofs"]
+    }
+  },
+  "eia": {
+    "screeningOpinionRef": "MBC/SCREEN/2025/047",
+    "screeningOpinionDate": "2025-11-14",
+    "screeningOutcome": "EIA Required – Schedule 2 development likely to have significant effects",
+    "scopingRequestDate": "2026-01-08",
+    "scopingOpinionRef": "MBC/SCOPE/2026/003",
+    "scopingOpinionDate": "2026-02-19",
+    "environmentalStatementStatus": "In preparation",
+    "chapters": [
+      {
+        "chapter": 1,
+        "topic": "Introduction and EIA Methodology",
+        "leadConsultant": "Pegasus Planning Group",
+        "status": "Draft complete"
+      },
+      {
+        "chapter": 2,
+        "topic": "Site Description and Baseline Conditions",
+        "leadConsultant": "Pegasus Planning Group",
+        "status": "Draft complete"
+      },
+      {
+        "chapter": 3,
+        "topic": "Alternatives Considered",
+        "leadConsultant": "Pegasus Planning Group",
+        "status": "Draft complete"
+      },
+      {
+        "chapter": 4,
+        "topic": "Socio-Economic Impact",
+        "leadConsultant": "Lichfields",
+        "status": "Assessment in progress"
+      },
+      {
+        "chapter": 5,
+        "topic": "Transport and Access",
+        "leadConsultant": "Vectos Transport",
+        "status": "Junction modelling ongoing"
+      },
+      {
+        "chapter": 6,
+        "topic": "Air Quality",
+        "leadConsultant": "Vectos Transport",
+        "status": "Awaiting transport data"
+      },
+      {
+        "chapter": 7,
+        "topic": "Noise and Vibration",
+        "leadConsultant": "Hoare Lea Acoustics",
+        "status": "Baseline surveys complete"
+      },
+      {
+        "chapter": 8,
+        "topic": "Townscape and Visual Impact",
+        "leadConsultant": "Ian Ritchie Architects",
+        "status": "Viewpoints agreed with LPA"
+      },
+      {
+        "chapter": 9,
+        "topic": "Heritage and Archaeology",
+        "leadConsultant": "Headland Archaeology",
+        "status": "Trial trenching complete – report in preparation"
+      },
+      {
+        "chapter": 10,
+        "topic": "Ecology and Biodiversity",
+        "leadConsultant": "Ecology Solutions",
+        "status": "GCN eDNA survey complete; bat survey season 2 outstanding"
+      },
+      {
+        "chapter": 11,
+        "topic": "Ground Conditions and Contamination",
+        "leadConsultant": "RSK Group",
+        "status": "Phase 2 investigation complete"
+      },
+      {
+        "chapter": 12,
+        "topic": "Flood Risk and Drainage",
+        "leadConsultant": "Hydrock",
+        "status": "FRA draft complete; SuDS strategy in progress"
+      },
+      {
+        "chapter": 13,
+        "topic": "Wind Microclimate",
+        "leadConsultant": "RWDI",
+        "status": "CFD modelling in progress"
+      },
+      {
+        "chapter": 14,
+        "topic": "Daylight, Sunlight and Overshadowing",
+        "leadConsultant": "GIA",
+        "status": "Assessment complete"
+      },
+      {
+        "chapter": 15,
+        "topic": "Energy and Sustainability",
+        "leadConsultant": "Mott MacDonald",
+        "status": "BREEAM pre-assessment complete"
+      },
+      {
+        "chapter": 16,
+        "topic": "Cumulative Effects",
+        "leadConsultant": "Pegasus Planning Group",
+        "status": "Not started – awaits all chapter inputs"
+      },
+      {
+        "chapter": 17,
+        "topic": "Non-Technical Summary",
+        "leadConsultant": "Pegasus Planning Group",
+        "status": "Not started – prepared last"
+      }
+    ]
+  },
+  "ecology": {
+    "phase1HabitatSurveyDate": "2025-09-03",
+    "phase1Outcome": "Habitats of negligible to low value. Potential for bats, GCN and nesting birds.",
+    "batSurveys": {
+      "season1Date": "2025-05-12",
+      "season1Outcome": "Common and soprano pipistrelle foraging along canal corridor. No roosts confirmed in structures.",
+      "season2Date": "2026-08-01",
+      "season2Status": "Scheduled – results pending",
+      "licenceRequired": false
+    },
+    "greatCrestedNewt": {
+      "eDNASurveyDate": "2026-04-15",
+      "eDNAResult": "Negative",
+      "hsiScore": 0.38,
+      "hsiCategory": "Poor",
+      "dcnLicenceRequired": false
+    },
+    "nestingBirds": {
+      "clearanceRestrictionApplies": true,
+      "restrictionPeriod": "March to August (inclusive)",
+      "breedersSurveyRequired": true
+    },
+    "biodiversityNetGain": {
+      "baselineUnits": 14.72,
+      "targetUnitsPost10Percent": 16.19,
+      "proposedUnits": 22.4,
+      "netGainPercent": 52,
+      "onSiteDelivery": true,
+      "offSiteSectionRequired": false,
+      "bngMetricVersion": "4.0",
+      "registrationStatus": "Pending – awaits grant of permission"
+    },
+    "treeImpact": {
+      "totalTreesSurveyed": 48,
+      "categoryA": 3,
+      "categoryB": 11,
+      "categoryC": 29,
+      "categoryU": 5,
+      "tpoTrees": 3,
+      "treesToBeRemoved": 22,
+      "tpoRemovalJustificationRequired": true,
+      "replacementRatio": "3:1"
+    }
+  },
+  "heritage": {
+    "deskBasedAssessmentDate": "2025-12-01",
+    "deskBasedAssessmentRef": "HEA-2025-MV-041",
+    "archaeologicalPotential": "Moderate – medieval field system and post-medieval industrial remains predicted",
+    "trialTrenching": {
+      "workshopAgreedDate": "2026-01-20",
+      "fieldworkDates": "2026-03-10 to 2026-04-04",
+      "trenchesExcavated": 24,
+      "significantFinds": [
+        "Post-medieval brick kiln remains – 18th century (Trench 14)",
+        "Iron slag deposits associated with early steel working (Trenches 7, 9, 18)",
+        "Medieval furrow system – low significance, no further mitigation required"
+      ],
+      "mitigationRequired": "Watching brief during groundworks in northern zone; full excavation of Trench 14 area",
+      "reportStatus": "Draft in preparation – due 2026-06-30"
+    },
+    "settingImpact": {
+      "listedBuilding": "Hartwell Canal Warehouse (Grade II)",
+      "assessmentConclusion": "Less than substantial harm anticipated from Block A at 85m distance. Offset by public benefits (housing delivery, canal regeneration).",
+      "historicEnglandConsulted": true,
+      "historicEnglandResponse": "Awaited"
+    }
+  },
+  "transport": {
+    "highwaysAuthority": "Midvale Metropolitan Borough Council – Highways",
+    "accessPoints": [
+      { "ref": "A1", "location": "Canal Road – primary vehicle access", "type": "Priority T-junction (new)" },
+      { "ref": "A2", "location": "Station Road – secondary access", "type": "Modified priority junction" },
+      { "ref": "A3", "location": "Canal towpath – pedestrian and cycle only", "type": "New shared path" }
+    ],
+    "travelPlanRequired": true,
+    "travelPlanCoordinator": "TBC on permission",
+    "carParkingStandard": "MBC Local Plan Policy TR4 – 0.45 spaces per unit (reduced due to PTAL 3b)",
+    "junctionModelling": {
+      "software": "VISSIM 2024",
+      "junctionsAssessed": 6,
+      "modellingStatus": "In progress – results expected 2026-07-15",
+      "openingYearModelled": 2030,
+      "designYearModelled": 2035
+    },
+    "publicTransportLinks": {
+      "busRoutesWithin400m": ["Route 51", "Route 66X", "Route 110"],
+      "railStation": "Hartwell Station",
+      "railStationDistanceM": 380,
+      "ptalRating": "3b"
+    }
+  },
+  "floodRisk": {
+    "leadLocalFloodAuthority": "Midvale Metropolitan Borough Council",
+    "environmentAgencyFRARequired": true,
+    "sequentialTestRequired": true,
+    "sequentialTestOutcome": "Passed – no alternative sites of equivalent size in lower flood zone available",
+    "exceptionTestRequired": true,
+    "exceptionTestStatus": "In progress",
+    "fraStatus": "Draft complete",
+    "groundwaterRisk": "Low",
+    "surfaceWaterDrainageStrategy": {
+      "approach": "Greenfield runoff rate target – 2.0 l/s/ha",
+      "attenuation": "Underground geocellular tanks (Phase 1 and 2) + canal discharge (consented)",
+      "sudsFeatures": ["Bioretention basins", "Green roofs (3,200m²)", "Permeable paving in car parks", "Swales along Canal Road frontage"],
+      "drainageAuthorityApprovalStatus": "Pre-application discussions ongoing"
+    }
+  },
+  "groundConditions": {
+    "phase2InvestigationDate": "2026-02-14",
+    "phase2Contractor": "RSK Environment Ltd",
+    "contaminants": [
+      { "contaminant": "Total petroleum hydrocarbons (TPH)", "maxConcentrationMgKg": 4200, "assessedAgainst": "SGV – Residential", "exceedance": true },
+      { "contaminant": "Lead", "maxConcentrationMgKg": 1850, "assessedAgainst": "SGV – Residential", "exceedance": true },
+      { "contaminant": "Arsenic", "maxConcentrationMgKg": 142, "assessedAgainst": "SGV – Residential", "exceedance": true },
+      { "contaminant": "BTEX (Benzene, Toluene)", "maxConcentrationMgKg": 38, "assessedAgainst": "SGV – Residential", "exceedance": false }
+    ],
+    "remediationRequired": true,
+    "remediationStrategy": "Dig and dump for hot-spots; bioremediation in situ for TPH plume; gas membrane for ground gas risk",
+    "groundGasRisk": "Moderate – CS3 classification",
+    "remediationCostEstimateGBP": 4200000,
+    "brownfieldGrantApplied": true,
+    "brownfieldGrantRef": "WMCA-BLF-2025-0091"
+  },
+  "planning_policy": {
+    "nationalPolicy": {
+      "nppfEdition": "December 2024",
+      "presumptionInFavour": true,
+      "fiveYearHousingLandSupply": {
+        "lpaHasAdequateSupply": false,
+        "supplyYears": 3.8,
+        "implication": "Tilted balance applies under NPPF para 11d – applications should be approved unless adverse impacts significantly and demonstrably outweigh benefits"
+      }
+    },
+    "localPlan": {
+      "adopted": true,
+      "adoptionDate": "2022-09-15",
+      "relevantPolicies": [
+        { "ref": "HS4", "title": "Housing Allocation – Hartwell Canal Quarter", "status": "Allocated" },
+        { "ref": "EC2", "title": "Mixed Use Regeneration Corridor", "status": "Supportive" },
+        { "ref": "DM1", "title": "Design Quality and Placemaking", "status": "Compliance required" },
+        { "ref": "DM7", "title": "Affordable Housing – 35% threshold on major sites", "status": "Compliance required" },
+        { "ref": "DM12", "title": "Heritage Assets and their Setting", "status": "Compliance required" },
+        { "ref": "DM15", "title": "Biodiversity Net Gain – minimum 10%", "status": "Compliance required" },
+        { "ref": "TR4", "title": "Parking Standards", "status": "Compliance required" },
+        { "ref": "GI1", "title": "Green Infrastructure", "status": "Compliance required" }
+      ]
+    },
+    "supplementaryPlanningDocuments": [
+      "Hartwell Canal Corridor Design Guide SPD (2023)",
+      "Affordable Housing SPD (2021)",
+      "Biodiversity Net Gain SPD (2024)"
+    ]
+  },
+  "section_106": {
+    "obligationsRequired": true,
+    "headsOfTermsDrafted": false,
+    "obligations": [
+      {
+        "ref": "OB-01",
+        "type": "Affordable Housing",
+        "detail": "35% affordable housing (217 units) – 60% social rent, 40% shared ownership. Nomination rights to MBC Housing.",
+        "triggerPoint": "Occupation of first dwelling",
+        "monetaryValue": null
+      },
+      {
+        "ref": "OB-02",
+        "type": "Education Contribution",
+        "detail": "Primary school contribution based on MBC pupil yield formula",
+        "triggerPoint": "Commencement of Phase 2",
+        "monetaryValue": 1240000
+      },
+      {
+        "ref": "OB-03",
+        "type": "Open Space and Leisure",
+        "detail": "On-site delivery of 18,400m² public open space and maintenance endowment for 30 years",
+        "triggerPoint": "Prior to occupation of Phase 3",
+        "monetaryValue": null
+      },
+      {
+        "ref": "OB-04",
+        "type": "Transport – Bus Service Enhancement",
+        "detail": "Contribution to enhancement of Route 51 frequency for 5 years",
+        "triggerPoint": "Commencement",
+        "monetaryValue": 350000
+      },
+      {
+        "ref": "OB-05",
+        "type": "Canal Restoration",
+        "detail": "Contribution to Canal and River Trust for towpath restoration and heritage interpretation",
+        "triggerPoint": "Commencement of Phase 2",
+        "monetaryValue": 180000
+      },
+      {
+        "ref": "OB-06",
+        "type": "Biodiversity Net Gain",
+        "detail": "BNG Habitat Management and Monitoring Plan secured for 30 years; registration on NE BNG Register",
+        "triggerPoint": "Prior to commencement",
+        "monetaryValue": null
+      },
+      {
+        "ref": "OB-07",
+        "type": "Employment and Skills",
+        "detail": "Construction Employment Charter – minimum 20% local labour, 10 apprenticeships",
+        "triggerPoint": "Prior to commencement of Phase 1",
+        "monetaryValue": null
+      },
+      {
+        "ref": "OB-08",
+        "type": "Travel Plan",
+        "detail": "Residential and commercial Travel Plan secured, monitored and reviewed annually",
+        "triggerPoint": "Prior to first occupation",
+        "monetaryValue": 40000
+      }
+    ],
+    "totalMonetaryContributionsGBP": 1810000,
+    "solicitorInstructed": false,
+    "s106AgreementExecuted": false
+  },
+  "cil": {
+    "cil_charging_schedule_adopted": true,
+    "residentialRatePerM2": 185,
+    "commercialRatePerM2": 0,
+    "estimatedLiabilityGBP": 9672000,
+    "selfBuildExemptionApplicable": false,
+    "socialHousingReliefApplicable": true,
+    "socialHousingReliefEstimateGBP": 2405000,
+    "netCilLiabilityEstimateGBP": 7267000,
+    "commencementNoticeSubmitted": false
+  },
+  "consultees": {
+    "statutory": [
+      { "body": "Environment Agency", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "Historic England", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "Natural England", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "Highways England (National Highways)", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "Canal and River Trust", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "West Midlands Fire Service", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "Cadent Gas – underground assets", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "Western Power Distribution (National Grid)", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "Severn Trent Water", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "MBC Highways (Local Highway Authority)", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "MBC Flood Risk Management", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "MBC Ecology Officer", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "MBC Urban Design and Conservation Officer", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] },
+      { "body": "MBC Affordable Housing Officer", "notified": false, "responseReceived": false, "responseDate": null, "issues": [] }
+    ],
+    "nonStatutory": [
+      { "body": "Hartwell Residents Association", "notified": false, "responseReceived": false },
+      { "body": "Hartwell Canal Heritage Trust", "notified": false, "responseReceived": false },
+      { "body": "West Midlands Combined Authority (WMCA)", "notified": false, "responseReceived": false }
+    ],
+    "publicRepresentations": {
+      "totalReceived": 0,
+      "supportingRepresentations": 0,
+      "objections": 0,
+      "neutralComments": 0
+    }
+  },
+  "preApplicationMeetings": [
+    {
+      "meetingNumber": 1,
+      "date": "2025-10-14",
+      "attendees": ["Oliver Brindley (Pegasus)", "Ian Ritchie (Architect)", "LPA Planning Officer", "LPA Urban Design Officer"],
+      "keyIssuesRaised": [
+        "Height of Block G (14 storeys) concerns – skyline and setting of canal warehouse",
+        "Affordable housing tenure split must comply with Policy DM7",
+        "Transport modelling must cover Station Road / Canal Road junction"
+      ],
+      "actionPoints": "Applicant to prepare revised massing study reducing Block G to 12 storeys for Meeting 2",
+      "minutesAgreed": true
+    },
+    {
+      "meetingNumber": 2,
+      "date": "2026-02-24",
+      "attendees": ["Oliver Brindley (Pegasus)", "Ian Ritchie (Architect)", "Vectos Transport", "LPA Planning Officer", "LPA Highways Officer", "LPA Urban Design Officer"],
+      "keyIssuesRaised": [
+        "Revised massing acceptable in principle – block G reduced to 12 storeys",
+        "VISSIM modelling scope agreed – 6 junctions",
+        "S106 heads of terms to include bus service contribution",
+        "Scoping request to be submitted formally"
+      ],
+      "actionPoints": "Submit EIA Scoping Request; commence VISSIM modelling; agree viewpoints for TVIA",
+      "minutesAgreed": true
+    },
+    {
+      "meetingNumber": 3,
+      "date": null,
+      "status": "Scheduled – pending completion of transport and drainage outputs",
+      "targetDate": "2026-08-01"
+    }
+  ],
+  "programme": {
+    "milestones": [
+      { "id": "milestone_application_submitted", "name": "Planning Application Submitted", "targetDate": "2026-10-01", "achieved": false },
+      { "id": "milestone_committee_decision", "name": "Planning Committee Determination", "targetDate": "2027-01-15", "achieved": false },
+      { "id": "milestone_permission_granted", "name": "Permission Granted and Unchallenged", "targetDate": "2027-03-01", "achieved": false },
+      { "id": "milestone_construction_commenced", "name": "Construction Commenced (Phase 1)", "targetDate": "2027-07-01", "achieved": false },
+      { "id": "milestone_case_closed", "name": "Case Closed – All Obligations Discharged", "targetDate": "2034-12-31", "achieved": false }
+    ]
+  },
+  "caseManagement": {
+    "lpaOfficer": null,
+    "lpaOfficerEmail": null,
+    "applicantLeadPlanner": "Oliver Brindley",
+    "internalRef": "MBC-MAJOR-2026-0194",
+    "targetCommittee": "Planning Committee – January 2027",
+    "delegatedDecisionEligible": false,
+    "reasonDelegatedIneligible": "More than 10 representations of objection anticipated – must go to committee",
+    "refusalRiskRating": "Low-Medium",
+    "keyRisks": [
+      "Historic England objection on setting of Grade II Canal Warehouse",
+      "Highways authority requiring off-site highway works as condition",
+      "Viability challenge to affordable housing quantum",
+      "Contamination cost overrun delaying Phase 1 remediation"
+    ]
+  },
+  "documents": [
+    { "ref": "DOC-001", "title": "EIA Screening Request", "type": "EIA", "submitted": true, "date": "2025-10-28" },
+    { "ref": "DOC-002", "title": "EIA Screening Opinion (MBC)", "type": "EIA", "received": true, "date": "2025-11-14" },
+    { "ref": "DOC-003", "title": "EIA Scoping Request", "type": "EIA", "submitted": true, "date": "2026-01-08" },
+    { "ref": "DOC-004", "title": "EIA Scoping Opinion (MBC)", "type": "EIA", "received": true, "date": "2026-02-19" },
+    { "ref": "DOC-005", "title": "Phase 1 Habitat Survey", "type": "Ecology", "submitted": true, "date": "2025-09-03" },
+    { "ref": "DOC-006", "title": "Bat Survey Season 1 Report", "type": "Ecology", "submitted": true, "date": "2025-07-30" },
+    { "ref": "DOC-007", "title": "GCN eDNA Survey Report", "type": "Ecology", "submitted": true, "date": "2026-05-01" },
+    { "ref": "DOC-008", "title": "Heritage Desk-Based Assessment", "type": "Heritage", "submitted": true, "date": "2025-12-01" },
+    { "ref": "DOC-009", "title": "Archaeological Evaluation Report (Trial Trenching)", "type": "Heritage", "submitted": false, "date": null },
+    { "ref": "DOC-010", "title": "Phase 2 Ground Investigation Report", "type": "Ground Conditions", "submitted": true, "date": "2026-03-21" },
+    { "ref": "DOC-011", "title": "Flood Risk Assessment", "type": "Flood Risk", "submitted": false, "date": null },
+    { "ref": "DOC-012", "title": "Transport Assessment and Travel Plan", "type": "Transport", "submitted": false, "date": null },
+    { "ref": "DOC-013", "title": "Planning Application Form (1APP)", "type": "Application", "submitted": false, "date": null },
+    { "ref": "DOC-014", "title": "Planning Statement", "type": "Application", "submitted": false, "date": null },
+    { "ref": "DOC-015", "title": "Design and Access Statement", "type": "Application", "submitted": false, "date": null },
+    { "ref": "DOC-016", "title": "Environmental Statement – Volume 1 Non-Technical Summary", "type": "EIA", "submitted": false, "date": null },
+    { "ref": "DOC-017", "title": "Environmental Statement – Volume 2 Main Report (17 Chapters)", "type": "EIA", "submitted": false, "date": null },
+    { "ref": "DOC-018", "title": "Environmental Statement – Volume 3 Technical Appendices", "type": "EIA", "submitted": false, "date": null },
+    { "ref": "DOC-019", "title": "Affordable Housing Statement", "type": "Application", "submitted": false, "date": null },
+    { "ref": "DOC-020", "title": "Financial Viability Assessment", "type": "S106", "submitted": false, "date": null },
+    { "ref": "DOC-021", "title": "Draft Section 106 Heads of Terms", "type": "S106", "submitted": false, "date": null },
+    { "ref": "DOC-022", "title": "CIL Additional Information Form", "type": "CIL", "submitted": false, "date": null },
+    { "ref": "DOC-023", "title": "Biodiversity Net Gain Assessment (Metric 4.0)", "type": "Ecology", "submitted": false, "date": null },
+    { "ref": "DOC-024", "title": "Energy Strategy and BREEAM Pre-Assessment", "type": "Sustainability", "submitted": false, "date": null },
+    { "ref": "DOC-025", "title": "Crime Prevention Through Environmental Design Assessment", "type": "Application", "submitted": false, "date": null }
+  ]
+}

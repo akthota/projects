@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Defra Group Case Management - PoC – GOV.UK</title>
+  <style>
+    /* ── GDS Design System core ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: "GDS Transport", arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #0b0c0c;
+      background: #f3f2f1;
+      margin: 0;
+    }
+
+    /* Header */
+    .govuk-header {
+      background: #0b0c0c;
+      border-bottom: 10px solid #1d70b8;
+      padding: 10px 0;
+    }
+    .govuk-header__container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .govuk-header__logotype {
+      color: #fff;
+      font-size: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+    .govuk-header__product-name {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 400;
+      border-left: 1px solid #6f777b;
+      padding-left: 20px;
+      margin-left: 10px;
+    }
+
+    /* Phase banner */
+    .govuk-phase-banner {
+      background: #fff;
+      border-bottom: 1px solid #b1b4b6;
+    }
+    .govuk-phase-banner__content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 30px;
+      font-size: 14px;
+    }
+    .govuk-tag--beta {
+      background: #1d70b8;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      margin-right: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Main layout */
+    .govuk-main-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 30px 60px;
+    }
+
+    /* Typography */
+    .govuk-heading-xl { font-size: 32px; font-weight: 700; margin: 0 0 20px; line-height: 1.25; }
+    .govuk-heading-l  { font-size: 24px; font-weight: 700; margin: 0 0 15px; line-height: 1.25; }
+    .govuk-heading-m  { font-size: 18px; font-weight: 700; margin: 0 0 10px; }
+    .govuk-heading-s  { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
+    .govuk-body       { margin: 0 0 15px; }
+    .govuk-body-s     { font-size: 14px; color: #505a5f; margin: 0 0 10px; }
+    .govuk-hint       { color: #505a5f; font-size: 14px; margin: 4px 0 8px; }
+
+    /* Grid */
+    .govuk-grid-row { display: flex; gap: 30px; flex-wrap: wrap; }
+    .govuk-grid-column-one-third  { flex: 0 0 calc(33.333% - 20px); min-width: 260px; }
+    .govuk-grid-column-two-thirds { flex: 1 1 calc(66.666% - 10px); min-width: 300px; }
+    .govuk-grid-column-full       { flex: 1 1 100%; }
+
+    /* Config bar */
+    .config-bar {
+      background: #fff;
+      border: 2px solid #1d70b8;
+      padding: 20px 25px;
+      margin-bottom: 30px;
+      border-radius: 2px;
+    }
+    .config-bar .row { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+    .config-bar .govuk-form-group { margin: 0; flex: 1 1 180px; }
+
+    /* Cards / panels */
+    .govuk-card {
+      background: #fff;
+      border: 1px solid #b1b4b6;
+      border-top: 5px solid #1d70b8;
+      padding: 25px;
+      margin-bottom: 25px;
+      border-radius: 2px;
+    }
+    .govuk-card--warning { border-top-color: #f47738; }
+    .govuk-card--success { border-top-color: #00703c; }
+
+    /* Form elements */
+    .govuk-form-group { margin-bottom: 20px; }
+    .govuk-label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 15px; }
+    .govuk-input, .govuk-textarea, .govuk-select {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 2px solid #0b0c0c;
+      border-radius: 0;
+      color: #0b0c0c;
+      background: #fff;
+      outline: none;
+    }
+    .govuk-input:focus, .govuk-textarea:focus, .govuk-select:focus {
+      outline: 3px solid #ffdd00;
+      outline-offset: 0;
+      box-shadow: inset 0 0 0 2px;
+    }
+    .govuk-textarea { font-family: "Courier New", monospace; font-size: 13px; resize: vertical; }
+    .govuk-input--width-20 { max-width: 360px; }
+
+    /* Buttons */
+    .govuk-button {
+      display: inline-block;
+      padding: 8px 16px 7px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      background: #00703c;
+      color: #fff;
+      border: none;
+      border-bottom: 4px solid #004e2a;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 2px;
+      margin-right: 10px;
+      margin-bottom: 4px;
+    }
+    .govuk-button:hover { background: #005a30; }
+    .govuk-button:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .govuk-button--secondary { background: #f3f2f1; color: #0b0c0c; border-bottom-color: #929191; }
+    .govuk-button--secondary:hover { background: #dbdad9; }
+    .govuk-button--warning { background: #d4351c; border-bottom-color: #942514; }
+    .govuk-button--warning:hover { background: #aa2a16; }
+    .govuk-button--blue { background: #1d70b8; border-bottom-color: #144e81; }
+    .govuk-button--blue:hover { background: #17609e; }
+    .govuk-button[disabled] { opacity: .5; cursor: not-allowed; }
+    .govuk-button-group { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+
+    /* Tags / badges */
+    .govuk-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      border-radius: 2px;
+    }
+    .govuk-tag--grey    { background: #f3f2f1; color: #505a5f; }
+    .govuk-tag--blue    { background: #1d70b8; color: #fff; }
+    .govuk-tag--green   { background: #00703c; color: #fff; }
+    .govuk-tag--yellow  { background: #ffdd00; color: #0b0c0c; }
+    .govuk-tag--orange  { background: #f47738; color: #fff; }
+    .govuk-tag--red     { background: #d4351c; color: #fff; }
+    .govuk-tag--purple  { background: #4c2c92; color: #fff; }
+
+    /* Tables */
+    .govuk-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .govuk-table th { background: #f3f2f1; text-align: left; padding: 10px 12px; border-bottom: 2px solid #b1b4b6; font-weight: 700; }
+    .govuk-table td { padding: 10px 12px; border-bottom: 1px solid #b1b4b6; vertical-align: top; }
+    .govuk-table tr:last-child td { border-bottom: none; }
+    .govuk-table tr:hover td { background: #f8f8f8; }
+
+    /* Notification banners */
+    .govuk-notification-banner {
+      border: 5px solid #1d70b8;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+    }
+    .govuk-notification-banner--success { border-color: #00703c; background: #f3fef7; }
+    .govuk-notification-banner--error   { border-color: #d4351c; background: #fff5f4; }
+    .govuk-notification-banner__title { font-size: 14px; font-weight: 700; margin: 0 0 4px; color: #1d70b8; text-transform: uppercase; }
+    .govuk-notification-banner--success .govuk-notification-banner__title { color: #00703c; }
+    .govuk-notification-banner--error .govuk-notification-banner__title   { color: #d4351c; }
+    .govuk-notification-banner__body { font-size: 14px; margin: 0; word-break: break-all; }
+
+    /* Summary list */
+    .govuk-summary-list { border-top: 1px solid #b1b4b6; margin-bottom: 20px; }
+    .govuk-summary-list__row { display: flex; gap: 20px; border-bottom: 1px solid #b1b4b6; padding: 10px 0; }
+    .govuk-summary-list__key   { font-weight: 700; flex: 0 0 160px; font-size: 14px; color: #505a5f; }
+    .govuk-summary-list__value { flex: 1; font-size: 14px; word-break: break-all; }
+
+    /* Tabs */
+    .govuk-tabs { margin-bottom: 0; }
+    .govuk-tabs__list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-bottom: 2px solid #1d70b8;
+      flex-wrap: wrap;
+    }
+    .govuk-tabs__list-item button {
+      background: #f3f2f1;
+      border: 1px solid #b1b4b6;
+      border-bottom: none;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      color: #1d70b8;
+      margin-right: 4px;
+      border-radius: 2px 2px 0 0;
+    }
+    .govuk-tabs__list-item button.active {
+      background: #fff;
+      color: #0b0c0c;
+      border-bottom: 2px solid #fff;
+      margin-bottom: -2px;
+    }
+    .govuk-tabs__panel { background: #fff; border: 1px solid #b1b4b6; border-top: none; padding: 25px; display: none; }
+    .govuk-tabs__panel.active { display: block; }
+
+    /* Inset text */
+    .govuk-inset-text { border-left: 5px solid #b1b4b6; padding: 12px 20px; margin: 10px 0 20px; background: #f8f8f8; font-size: 14px; }
+
+    /* Breadcrumbs */
+    .govuk-breadcrumbs { padding: 10px 0 20px; font-size: 14px; }
+    .govuk-breadcrumbs ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+    .govuk-breadcrumbs li::after { content: "›"; margin-left: 8px; color: #6f777b; }
+    .govuk-breadcrumbs li:last-child::after { content: ""; color: #0b0c0c; }
+    .govuk-breadcrumbs a { color: #1d70b8; }
+
+    /* Spinner */
+    .spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid #b1b4b6; border-top-color: #1d70b8; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Accordion items (plan items) */
+    .plan-item {
+      border: 1px solid #b1b4b6;
+      margin-bottom: 8px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .plan-item__header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #f8f8f8;
+      border-bottom: 1px solid #b1b4b6;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .plan-item__body { padding: 16px; background: #fff; }
+
+    /* JSON code block */
+    pre.govuk-code {
+      background: #f3f2f1;
+      border-left: 5px solid #1d70b8;
+      padding: 12px 16px;
+      font-size: 12px;
+      overflow: auto;
+      max-height: 200px;
+      margin: 0;
+    }
+
+    /* History timeline */
+    .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: #b1b4b6; }
+    .timeline__item { display: flex; gap: 14px; margin-bottom: 20px; position: relative; }
+    .timeline__dot { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #1d70b8; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; z-index: 1; }
+    .timeline__dot--init { background: #00703c; }
+    .timeline__content { flex: 1; padding-bottom: 4px; }
+    .timeline__title { font-weight: 700; font-size: 14px; }
+    .timeline__meta { font-size: 12px; color: #505a5f; margin-top: 2px; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .govuk-grid-row { flex-direction: column; }
+      .govuk-grid-column-one-third, .govuk-grid-column-two-thirds { flex: 1 1 100%; }
+      .govuk-main-wrapper { padding: 20px 15px 40px; }
+    }
+
+    /* Footer */
+    .govuk-footer { background: #f3f2f1; border-top: 1px solid #b1b4b6; padding: 20px 0; margin-top: 40px; font-size: 14px; color: #505a5f; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="govuk-header">
+  <div class="govuk-header__container">
+    <span class="govuk-header__logotype">GOV.UK</span>
+    <span class="govuk-header__product-name">Defra Group Case Management - PoC</span>
+  </div>
+</header>
+
+<!-- Phase banner -->
+<div class="govuk-phase-banner">
+  <div class="govuk-phase-banner__content">
+    <span class="govuk-tag govuk-tag--beta">Beta</span>
+    This is a new service. Your <a href="#">feedback</a> will help us improve it.
+  </div>
+</div>
+
+<main class="govuk-main-wrapper">
+  <div class="govuk-breadcrumbs">
+    <ol>
+      <li><a href="#">Home</a></li>
+      <li>Defra Group Case Management - PoC</li>
+    </ol>
+  </div>
+
+  <h1 class="govuk-heading-xl">Defra Group Case Management - PoC</h1>
+
+  <!-- API Config -->
+  <div class="config-bar">
+    <h2 class="govuk-heading-s" style="margin-bottom:12px">API Connection Settings</h2>
+    <div class="row">
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="apiBase">API Base URL</label>
+        <input class="govuk-input" id="apiBase" type="text" value="" placeholder="Leave blank when using server.js proxy">
+      </div>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="tenantId">X-Tenant-ID <span style="color:#d4351c">*</span></label>
+        <input class="govuk-input" id="tenantId" type="text" placeholder="e.g. tenant-uuid-here">
+      </div>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="userId">X-User-ID <span style="color:#d4351c">*</span></label>
+        <input class="govuk-input" id="userId" type="text" placeholder="e.g. user-123">
+      </div>
+    </div>
+    <p class="govuk-hint" style="margin:8px 0 0">All requests include these headers. Both fields are required. Leave API Base URL blank when running via <code>node server.js</code> (recommended).</p>
+  </div>
+
+  <!-- Notification area -->
+  <div id="notificationArea"></div>
+
+  <!-- Tabs -->
+  <div class="govuk-tabs">
+    <ul class="govuk-tabs__list">
+      <li class="govuk-tabs__list-item"><button onclick="switchTab('deploy')" id="tab-deploy" class="active">Deploy Definition</button></li>
+      <li class="govuk-tabs__list-item"><button onclick="switchTab('instance')" id="tab-instance">Create Instance</button></li>
+      <li class="govuk-tabs__list-item"><button onclick="switchTab('view')" id="tab-view">View Instance</button></li>
+      <li class="govuk-tabs__list-item"><button onclick="switchTab('history')" id="tab-history">Audit History</button></li>
+    </ul>
+
+    <!-- ── TAB 1: Deploy Definition ── -->
+    <div class="govuk-tabs__panel active" id="panel-deploy">
+      <h2 class="govuk-heading-l">Deploy a Case Definition</h2>
+      <p class="govuk-body">Upload a CMMN-style JSON definition. Once deployed, its ID is used to create case instances.</p>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <div class="govuk-form-group">
+            <label class="govuk-label" for="defKey">Definition Key <span style="color:#d4351c">*</span></label>
+            <div class="govuk-hint">A unique identifier for this case type, e.g. <code>benefit-claim</code></div>
+            <input class="govuk-input govuk-input--width-20" id="defKey" type="text" placeholder="e.g. benefit-claim-v2">
+          </div>
+
+          <div class="govuk-form-group">
+            <label class="govuk-label" for="defVersion">Version</label>
+            <div class="govuk-hint">Defaults to 1 if left blank</div>
+            <input class="govuk-input" id="defVersion" type="number" value="1" style="max-width:100px">
+          </div>
+
+          <div class="govuk-form-group">
+            <label class="govuk-label" for="defJson">JSON Definition <span style="color:#d4351c">*</span></label>
+            <div class="govuk-hint">Must include a <code>planItems</code> array. Each item needs <code>id</code> and optionally <code>elementType</code> and <code>entryCriteria</code>.</div>
+            <textarea class="govuk-textarea" id="defJson" rows="14"></textarea>
+          </div>
+
+          <button class="govuk-button" onclick="deployDefinition()">Deploy definition</button>
+          <button class="govuk-button govuk-button--secondary" onclick="loadExample()">Load example</button>
+        </div>
+
+        <div class="govuk-grid-column-one-third">
+          <div class="govuk-inset-text">
+            <p class="govuk-heading-s">Definition format</p>
+            <p class="govuk-body-s">The <code>planItems</code> array describes tasks in the case. Each entry can have:</p>
+            <ul style="font-size:13px;padding-left:20px;color:#505a5f">
+              <li><code>id</code> – unique element ID</li>
+              <li><code>name</code> – display label</li>
+              <li><code>elementType</code> – TASK, STAGE, or MILESTONE</li>
+              <li><code>entryCriteria</code> – array of sentry rules</li>
+            </ul>
+          </div>
+
+          <div id="deployedDefInfo" style="display:none">
+            <div class="govuk-card govuk-card--success">
+              <p class="govuk-heading-s" style="color:#00703c">✓ Last deployed definition</p>
+              <div class="govuk-summary-list" id="deployedDefSummary"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB 2: Create Instance ── -->
+    <div class="govuk-tabs__panel" id="panel-instance">
+      <h2 class="govuk-heading-l">Create a Case Instance</h2>
+      <p class="govuk-body">Start a new case from a deployed definition. Optionally supply initial case file data.</p>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <div class="govuk-form-group">
+            <label class="govuk-label" for="instanceDefId">Case Definition ID <span style="color:#d4351c">*</span></label>
+            <div class="govuk-hint">The ID returned when you deployed the definition</div>
+            <input class="govuk-input" id="instanceDefId" type="text" placeholder="e.g. clxxxxxxxxxxxxxxx">
+          </div>
+
+          <div class="govuk-form-group">
+            <label class="govuk-label" for="caseFileItems">Case File Items (JSON)</label>
+            <div class="govuk-hint">Optional initial data for this case, e.g. applicant details</div>
+            <textarea class="govuk-textarea" id="caseFileItems" rows="8">{\n  "applicant": "Jane Doe",\n  "reference": "REF-001"\n}</textarea>
+          </div>
+
+          <button class="govuk-button" onclick="createInstance()">Create case instance</button>
+        </div>
+
+        <div class="govuk-grid-column-one-third">
+          <div id="createdInstanceInfo" style="display:none">
+            <div class="govuk-card govuk-card--success">
+              <p class="govuk-heading-s" style="color:#00703c">✓ Instance created</p>
+              <div class="govuk-summary-list" id="createdInstanceSummary"></div>
+              <button class="govuk-button govuk-button--secondary" onclick="viewCreatedInstance()" style="margin-top:8px;font-size:14px">View instance →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB 3: View Instance ── -->
+    <div class="govuk-tabs__panel" id="panel-view">
+      <h2 class="govuk-heading-l">View Case Instance</h2>
+
+      <div style="display:flex;gap:12px;align-items:flex-end;margin-bottom:24px;flex-wrap:wrap">
+        <div class="govuk-form-group" style="margin:0;flex:1;max-width:420px">
+          <label class="govuk-label" for="viewInstanceId">Case Instance ID <span style="color:#d4351c">*</span></label>
+          <input class="govuk-input" id="viewInstanceId" type="text" placeholder="e.g. clxxxxxxxxxxxxxxx">
+        </div>
+        <button class="govuk-button govuk-button--blue" onclick="fetchInstance()" style="margin-bottom:2px">Load case</button>
+      </div>
+
+      <div id="instanceDetails" style="display:none">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-one-third">
+            <div class="govuk-card">
+              <h3 class="govuk-heading-m">Case Details</h3>
+              <div class="govuk-summary-list" id="instanceSummary"></div>
+            </div>
+
+            <div class="govuk-card">
+              <h3 class="govuk-heading-m">Case File Items</h3>
+              <pre class="govuk-code" id="instanceFileItems">–</pre>
+            </div>
+          </div>
+
+          <div class="govuk-grid-column-two-thirds">
+            <div class="govuk-card">
+              <h3 class="govuk-heading-m">Plan Items
+                <span id="planItemCount" class="govuk-tag govuk-tag--blue" style="margin-left:8px;vertical-align:middle">0</span>
+              </h3>
+              <div id="planItemsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="instancePlaceholder" class="govuk-inset-text">
+        Enter a case instance ID above and click <strong>Load case</strong> to view its status and manage tasks.
+      </div>
+    </div>
+
+    <!-- ── TAB 4: Audit History ── -->
+    <div class="govuk-tabs__panel" id="panel-history">
+      <h2 class="govuk-heading-l">Case Audit History</h2>
+
+      <div style="display:flex;gap:12px;align-items:flex-end;margin-bottom:24px;flex-wrap:wrap">
+        <div class="govuk-form-group" style="margin:0;flex:1;max-width:420px">
+          <label class="govuk-label" for="historyInstanceId">Case Instance ID <span style="color:#d4351c">*</span></label>
+          <input class="govuk-input" id="historyInstanceId" type="text" placeholder="e.g. clxxxxxxxxxxxxxxx">
+        </div>
+        <button class="govuk-button govuk-button--blue" onclick="fetchHistory()" style="margin-bottom:2px">Load history</button>
+      </div>
+
+      <div id="historyContent" style="display:none">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-one-third">
+            <div class="govuk-card">
+              <h3 class="govuk-heading-m">Summary</h3>
+              <div class="govuk-summary-list" id="historySummary"></div>
+            </div>
+          </div>
+          <div class="govuk-grid-column-two-thirds">
+            <div class="govuk-card">
+              <h3 class="govuk-heading-m">Audit Timeline</h3>
+              <ul class="timeline" id="historyTimeline"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="historyPlaceholder" class="govuk-inset-text">
+        Enter a case instance ID above and click <strong>Load history</strong> to view the full audit trail.
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="govuk-footer">
+  <p>Built with the <a href="https://design-system.service.gov.uk/" target="_blank" rel="noopener">GOV.UK Design System</a> · Defra Group Case Management - PoC API v1.0</p>
+</footer>
+
+<script>
+  // ── Helpers ──────────────────────────────────────────────────────────────
+
+  function headers() {
+    const tid = document.getElementById('tenantId').value.trim();
+    const uid = document.getElementById('userId').value.trim();
+    if (!tid || !uid) {
+      notify('error', 'Missing credentials', 'Please enter X-Tenant-ID and X-User-ID in the connection settings above.');
+      throw new Error('Missing headers');
+    }
+    return { 'Content-Type': 'application/json', 'X-Tenant-ID': tid, 'X-User-ID': uid };
+  }
+
+  function base() { return document.getElementById('apiBase').value.replace(/\/$/, ''); }
+
+  function notify(type, title, body) {
+    const area = document.getElementById('notificationArea');
+    area.innerHTML = `
+      <div class="govuk-notification-banner govuk-notification-banner--${type}" role="alert">
+        <p class="govuk-notification-banner__title">${title}</p>
+        <p class="govuk-notification-banner__body">${escHtml(body)}</p>
+      </div>`;
+    area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    setTimeout(() => { if (area.innerHTML) area.innerHTML = ''; }, 8000);
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function summaryRows(pairs) {
+    return pairs.map(([k, v]) => `
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">${escHtml(k)}</dt>
+        <dd class="govuk-summary-list__value">${v}</dd>
+      </div>`).join('');
+  }
+
+  function stateTag(state) {
+    const map = {
+      AVAILABLE: 'govuk-tag--grey', ENABLED: 'govuk-tag--yellow', ACTIVE: 'govuk-tag--blue',
+      COMPLETED: 'govuk-tag--green', DISABLED: 'govuk-tag--orange', TERMINATED: 'govuk-tag--red',
+      ACTIVE_CASE: 'govuk-tag--blue', SUSPENDED: 'govuk-tag--orange', TERMINATED_CASE: 'govuk-tag--red'
+    };
+    return `<span class="govuk-tag ${map[state] || 'govuk-tag--grey'}">${escHtml(state)}</span>`;
+  }
+
+  function fmtDate(d) {
+    if (!d) return '–';
+    try { return new Date(d).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }); }
+    catch { return d; }
+  }
+
+  // ── Tabs ─────────────────────────────────────────────────────────────────
+
+  function switchTab(name) {
+    document.querySelectorAll('.govuk-tabs__panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.govuk-tabs__list-item button').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+  }
+
+  // ── Deploy Definition ─────────────────────────────────────────────────────
+
+  function loadExample() {
+    document.getElementById('defKey').value = 'benefit-claim';
+    document.getElementById('defVersion').value = '1';
+    document.getElementById('defJson').value = JSON.stringify({
+      name: "Benefit Claim Process",
+      planItems: [
+        { id: "task_initial_review", name: "Initial Review", elementType: "TASK" },
+        {
+          id: "task_eligibility_check", name: "Eligibility Check", elementType: "TASK",
+          entryCriteria: [{ entryId: "entry_1", ifPart: { sourceElementId: "task_initial_review", standardEvent: "COMPLETED" } }]
+        },
+        {
+          id: "task_decision_letter", name: "Send Decision Letter", elementType: "TASK",
+          entryCriteria: [{ entryId: "entry_2", ifPart: { sourceElementId: "task_eligibility_check", standardEvent: "COMPLETED" } }]
+        },
+        { id: "milestone_closed", name: "Case Closed", elementType: "MILESTONE" }
+      ]
+    }, null, 2);
+  }
+
+  async function deployDefinition() {
+    let h;
+    try { h = headers(); } catch { return; }
+
+    const key = document.getElementById('defKey').value.trim();
+    const version = parseInt(document.getElementById('defVersion').value) || 1;
+    const jsonStr = document.getElementById('defJson').value.trim();
+
+    if (!key) { notify('error', 'Validation error', 'Definition Key is required.'); return; }
+    if (!jsonStr) { notify('error', 'Validation error', 'JSON Definition is required.'); return; }
+
+    let jsonDefinition;
+    try { jsonDefinition = JSON.parse(jsonStr); }
+    catch (e) { notify('error', 'Invalid JSON', 'The JSON definition could not be parsed: ' + e.message); return; }
+
+    const btn = event.target;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Deploying…';
+
+    try {
+      const res = await fetch(`${base()}/api/cases/deploy`, {
+        method: 'POST', headers: h,
+        body: JSON.stringify({ key, version, jsonDefinition })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+
+      notify('success', 'Definition deployed', `ID: ${data.id} · Key: ${data.key} · Version: ${data.version}`);
+      document.getElementById('deployedDefInfo').style.display = 'block';
+      document.getElementById('deployedDefSummary').innerHTML = summaryRows([
+        ['ID', `<code>${escHtml(data.id)}</code>`],
+        ['Key', escHtml(data.key)],
+        ['Version', escHtml(String(data.version))],
+        ['Deployed', fmtDate(data.createdAt)]
+      ]);
+      // Pre-fill instance tab
+      document.getElementById('instanceDefId').value = data.id;
+    } catch (e) {
+      const msg = e.message.includes('tenantId') || e.message.includes('foreign key')
+        ? `Tenant not found. The X-Tenant-ID "${document.getElementById('tenantId').value}" does not exist in the database. Create it via Prisma Studio (npx prisma studio) or insert directly into the Tenant table, then retry.`
+        : e.message;
+      notify('error', 'Deploy failed', msg);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Deploy definition';
+    }
+  }
+
+  // ── Create Instance ───────────────────────────────────────────────────────
+
+  async function createInstance() {
+    let h;
+    try { h = headers(); } catch { return; }
+
+    const caseDefinitionId = document.getElementById('instanceDefId').value.trim();
+    const fileStr = document.getElementById('caseFileItems').value.trim();
+
+    if (!caseDefinitionId) { notify('error', 'Validation error', 'Case Definition ID is required.'); return; }
+
+    let caseFileItems = {};
+    if (fileStr) {
+      try { caseFileItems = JSON.parse(fileStr); }
+      catch (e) { notify('error', 'Invalid JSON', 'Case file items JSON is invalid: ' + e.message); return; }
+    }
+
+    const btn = event.target;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Creating…';
+
+    try {
+      const res = await fetch(`${base()}/api/cases/instance`, {
+        method: 'POST', headers: h,
+        body: JSON.stringify({ caseDefinitionId, caseFileItems })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+
+      notify('success', 'Case instance created', `Instance ID: ${data.id}`);
+      document.getElementById('createdInstanceInfo').style.display = 'block';
+      document.getElementById('createdInstanceSummary').innerHTML = summaryRows([
+        ['Instance ID', `<code>${escHtml(data.id)}</code>`],
+        ['Definition ID', `<code>${escHtml(data.caseDefinitionId)}</code>`],
+        ['Created', fmtDate(data.createdAt)]
+      ]);
+      window._lastCreatedId = data.id;
+      // Pre-fill view + history tabs
+      document.getElementById('viewInstanceId').value = data.id;
+      document.getElementById('historyInstanceId').value = data.id;
+    } catch (e) {
+      notify('error', 'Create instance failed', e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Create case instance';
+    }
+  }
+
+  function viewCreatedInstance() {
+    if (window._lastCreatedId) {
+      switchTab('view');
+      fetchInstance();
+    }
+  }
+
+  // ── View Instance ─────────────────────────────────────────────────────────
+
+  async function fetchInstance() {
+    let h;
+    try { h = headers(); } catch { return; }
+
+    const id = document.getElementById('viewInstanceId').value.trim();
+    if (!id) { notify('error', 'Validation error', 'Please enter a Case Instance ID.'); return; }
+
+    const btn = document.querySelector('#panel-view .govuk-button--blue');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Loading…';
+
+    try {
+      const res = await fetch(`${base()}/api/cases/instance/${encodeURIComponent(id)}`, { headers: h });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      renderInstance(data);
+    } catch (e) {
+      notify('error', 'Load failed', e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Load case';
+    }
+  }
+
+  function renderInstance(data) {
+    document.getElementById('instancePlaceholder').style.display = 'none';
+    document.getElementById('instanceDetails').style.display = 'block';
+
+    document.getElementById('instanceSummary').innerHTML = summaryRows([
+      ['ID',          `<code>${escHtml(data.id)}</code>`],
+      ['Definition',  `<code>${escHtml(data.caseDefinitionId)}</code>`],
+      ['State',       stateTag(data.state || 'ACTIVE')],
+      ['Tenant',      escHtml(data.tenantId)],
+      ['Created',     fmtDate(data.createdAt)],
+      ['Updated',     fmtDate(data.updatedAt)]
+    ]);
+
+    const fileItems = data.caseFileItems || {};
+    document.getElementById('instanceFileItems').textContent =
+      Object.keys(fileItems).length ? JSON.stringify(fileItems, null, 2) : '(no data)';
+
+    const items = data.planItems || [];
+    document.getElementById('planItemCount').textContent = items.length;
+
+    const list = document.getElementById('planItemsList');
+    if (!items.length) {
+      list.innerHTML = '<p class="govuk-body-s">No plan items found.</p>';
+      return;
+    }
+    list.innerHTML = items.map(item => renderPlanItem(item)).join('');
+  }
+
+  function renderPlanItem(item) {
+    const actions = availableActions(item.state);
+    const buttonsHtml = actions.map(a => {
+      const cls = a === 'terminate' ? 'govuk-button--warning' : a === 'complete' ? '' : 'govuk-button--secondary';
+      return `<button class="govuk-button ${cls}" style="font-size:13px;padding:5px 12px 4px" onclick="transitionTask('${escHtml(item.id)}', '${a}')">${capitalize(a)}</button>`;
+    }).join('');
+
+    return `
+      <div class="plan-item">
+        <div class="plan-item__header">
+          <span>${escHtml(item.elementId || item.id)}</span>
+          <span class="govuk-tag govuk-tag--grey" style="font-size:11px">${escHtml(item.elementType || 'TASK')}</span>
+          ${stateTag(item.state)}
+        </div>
+        <div class="plan-item__body">
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+            <span class="govuk-body-s" style="margin:0">ID: <code>${escHtml(item.id)}</code></span>
+            <span class="govuk-body-s" style="margin:0">Updated: ${fmtDate(item.updatedAt)}</span>
+          </div>
+          ${actions.length ? `<div class="govuk-button-group" style="margin-top:10px">${buttonsHtml}</div>` : '<p class="govuk-body-s" style="margin-top:8px;color:#505a5f">No transitions available in this state.</p>'}
+        </div>
+      </div>`;
+  }
+
+  function availableActions(state) {
+    const map = {
+      AVAILABLE: ['enable', 'terminate'],
+      ENABLED:   ['start', 'terminate'],
+      ACTIVE:    ['complete', 'terminate'],
+      DISABLED:  ['enable', 'terminate'],
+      COMPLETED: [],
+      TERMINATED: []
+    };
+    return map[state] || [];
+  }
+
+  function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // ── Transition Task ───────────────────────────────────────────────────────
+
+  async function transitionTask(planItemId, action) {
+    let h;
+    try { h = headers(); } catch { return; }
+
+    try {
+      const res = await fetch(`${base()}/api/cases/tasks/${encodeURIComponent(planItemId)}/transition`, {
+        method: 'POST', headers: h,
+        body: JSON.stringify({ action })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      notify('success', `Task ${action}d`, `Plan item ${planItemId} transitioned to ${action}.`);
+      // Refresh instance view
+      await fetchInstance();
+    } catch (e) {
+      notify('error', `Transition failed (${action})`, e.message);
+    }
+  }
+
+  // ── Audit History ─────────────────────────────────────────────────────────
+
+  async function fetchHistory() {
+    let h;
+    try { h = headers(); } catch { return; }
+
+    const id = document.getElementById('historyInstanceId').value.trim();
+    if (!id) { notify('error', 'Validation error', 'Please enter a Case Instance ID.'); return; }
+
+    const btn = document.querySelector('#panel-history .govuk-button--blue');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Loading…';
+
+    try {
+      const res = await fetch(`${base()}/api/cases/instance/${encodeURIComponent(id)}/history`, { headers: h });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      renderHistory(id, data);
+    } catch (e) {
+      notify('error', 'Load failed', e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Load history';
+    }
+  }
+
+  function renderHistory(caseId, logs) {
+    document.getElementById('historyPlaceholder').style.display = 'none';
+    document.getElementById('historyContent').style.display = 'block';
+
+    const transitions = logs.filter(l => l.action === 'TRANSITION');
+    const actors = [...new Set(logs.map(l => l.triggeredBy).filter(Boolean))];
+
+    document.getElementById('historySummary').innerHTML = summaryRows([
+      ['Case ID',      `<code>${escHtml(caseId)}</code>`],
+      ['Total events', String(logs.length)],
+      ['Transitions',  String(transitions.length)],
+      ['Actors',       actors.map(a => `<span class="govuk-tag govuk-tag--grey">${escHtml(a)}</span>`).join(' ') || '–'],
+      ['First event',  fmtDate(logs[0]?.createdAt)],
+      ['Last event',   fmtDate(logs[logs.length - 1]?.createdAt)]
+    ]);
+
+    const tl = document.getElementById('historyTimeline');
+    if (!logs.length) {
+      tl.innerHTML = '<li><p class="govuk-body-s">No audit entries found.</p></li>';
+      return;
+    }
+
+    tl.innerHTML = logs.map((log, i) => {
+      const isInit = log.action === 'INIT';
+      const dotClass = isInit ? 'timeline__dot--init' : '';
+      const label = isInit ? '✓' : String(i + 1);
+      const stateChange = log.oldState && log.newState
+        ? `${stateTag(log.oldState)} → ${stateTag(log.newState)}` : '';
+      const payload = log.payload && Object.keys(log.payload).length
+        ? `<pre class="govuk-code" style="margin-top:6px;max-height:80px">${escHtml(JSON.stringify(log.payload, null, 2))}</pre>` : '';
+      return `
+        <li class="timeline__item">
+          <div class="timeline__dot ${dotClass}">${label}</div>
+          <div class="timeline__content">
+            <div class="timeline__title">
+              <span class="govuk-tag ${isInit ? 'govuk-tag--green' : 'govuk-tag--blue'}">${escHtml(log.action)}</span>
+              ${stateChange}
+            </div>
+            <div class="timeline__meta">
+              ${fmtDate(log.createdAt)}
+              ${log.triggeredBy ? ` · <strong>${escHtml(log.triggeredBy)}</strong>` : ''}
+              ${log.planItemInstanceId ? ` · Item: <code>${escHtml(log.planItemInstanceId)}</code>` : ''}
+            </div>
+            ${payload}
+          </div>
+        </li>`;
+    }).join('');
+  }
+
+  // ── Init ──────────────────────────────────────────────────────────────────
+  loadExample();
+</script>
+</body>
+</html>

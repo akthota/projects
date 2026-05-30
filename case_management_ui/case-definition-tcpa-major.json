@@ -1,0 +1,908 @@
+{
+  "name": "Town and Country Planning Act 1990 – Major EIA Development Application",
+  "planItems": [
+
+    {
+      "id": "task_pre_application_enquiry",
+      "name": "Pre-Application Enquiry Submission and Registration",
+      "elementType": "TASK"
+    },
+    {
+      "id": "task_pre_application_meeting_1",
+      "name": "Pre-Application Meeting 1 – Initial Design and Planning Policy Review",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_pam1_after_pae",
+          "ifPart": { "sourceElementId": "task_pre_application_enquiry", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_design_team_appointed",
+      "name": "Appoint Design Team (Architect, Planner, Transport, Ecology)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_design_after_pam1",
+          "ifPart": { "sourceElementId": "task_pre_application_meeting_1", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_eia_screening_request",
+      "name": "Submit EIA Screening Request to LPA",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_screening_after_design",
+          "ifPart": { "sourceElementId": "task_design_team_appointed", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_eia_screening_opinion",
+      "name": "Receive EIA Screening Opinion from LPA (21-day statutory period)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_opinion_after_screening",
+          "ifPart": { "sourceElementId": "task_eia_screening_request", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_eia_scoping_request",
+      "name": "Submit EIA Scoping Request to LPA",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_scoping_after_opinion",
+          "ifPart": { "sourceElementId": "task_eia_screening_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_eia_scoping_opinion",
+      "name": "Receive EIA Scoping Opinion from LPA (5-week statutory period)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_scope_opinion_after_request",
+          "ifPart": { "sourceElementId": "task_eia_scoping_request", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_pre_application_meeting_2",
+      "name": "Pre-Application Meeting 2 – Design Development and Policy Compliance",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_pam2_after_scoping",
+          "ifPart": { "sourceElementId": "task_eia_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_baseline_ecology_survey",
+      "name": "Phase 1 Habitat Survey and Protected Species Assessment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_ecology_after_scoping",
+          "ifPart": { "sourceElementId": "task_eia_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_bat_survey",
+      "name": "Bat Activity Transect and Roost Assessment (seasonal)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_bat_after_ecology",
+          "ifPart": { "sourceElementId": "task_baseline_ecology_survey", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_great_crested_newt_survey",
+      "name": "Great Crested Newt eDNA and Habitat Suitability Survey",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_gcn_after_ecology",
+          "ifPart": { "sourceElementId": "task_baseline_ecology_survey", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_heritage_desk_based_assessment",
+      "name": "Heritage Desk-Based Assessment and Setting Impact Assessment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_heritage_after_scoping",
+          "ifPart": { "sourceElementId": "task_eia_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_archaeological_evaluation",
+      "name": "Archaeological Evaluation – Trial Trenching (WSI agreed with Historic England)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_trench_after_dba",
+          "ifPart": { "sourceElementId": "task_heritage_desk_based_assessment", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_transport_assessment",
+      "name": "Transport Assessment and Travel Plan",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_transport_after_scoping",
+          "ifPart": { "sourceElementId": "task_eia_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_junction_modelling",
+      "name": "Junction Capacity Modelling and VISSIM Micro-Simulation",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_junction_after_transport",
+          "ifPart": { "sourceElementId": "task_transport_assessment", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_flood_risk_assessment",
+      "name": "Flood Risk Assessment – Sequential and Exception Test",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_fra_after_scoping",
+          "ifPart": { "sourceElementId": "task_eia_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_drainage_strategy",
+      "name": "Sustainable Drainage Strategy (SuDS) and Surface Water Management Plan",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_drainage_after_fra",
+          "ifPart": { "sourceElementId": "task_flood_risk_assessment", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_ground_investigation",
+      "name": "Phase 2 Ground Investigation and Contaminated Land Assessment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_ground_after_scoping",
+          "ifPart": { "sourceElementId": "task_eia_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_air_quality_assessment",
+      "name": "Air Quality Assessment – Construction Dust and Operational Traffic",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_air_after_transport",
+          "ifPart": { "sourceElementId": "task_transport_assessment", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_noise_vibration_assessment",
+      "name": "Noise and Vibration Assessment – BS 4142 and BS 8233 Compliance",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_noise_after_scoping",
+          "ifPart": { "sourceElementId": "task_eia_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_socioeconomic_assessment",
+      "name": "Socio-Economic Impact Assessment and Retail Impact Assessment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_socio_after_scoping",
+          "ifPart": { "sourceElementId": "task_eia_scoping_opinion", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_townscape_visual_impact",
+      "name": "Townscape and Visual Impact Assessment (TVIA) – Photomontages and Wireframes",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_tvia_after_pam2",
+          "ifPart": { "sourceElementId": "task_pre_application_meeting_2", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_daylight_sunlight_assessment",
+      "name": "Daylight, Sunlight and Overshadowing Assessment (BRE 209)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_daylight_after_pam2",
+          "ifPart": { "sourceElementId": "task_pre_application_meeting_2", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_energy_sustainability_statement",
+      "name": "Energy Strategy, Sustainability Statement and BREEAM Pre-Assessment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_energy_after_pam2",
+          "ifPart": { "sourceElementId": "task_pre_application_meeting_2", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_utility_infrastructure_assessment",
+      "name": "Utilities and Infrastructure Capacity Assessment (Water, Power, Telecoms)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_utilities_after_pam2",
+          "ifPart": { "sourceElementId": "task_pre_application_meeting_2", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_wind_microclimate_assessment",
+      "name": "Wind Microclimate Assessment (Pedestrian Comfort – Lawson Criteria)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_wind_after_pam2",
+          "ifPart": { "sourceElementId": "task_pre_application_meeting_2", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_crime_prevention_assessment",
+      "name": "Crime Prevention Through Environmental Design (CPTED) Assessment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_cpted_after_pam2",
+          "ifPart": { "sourceElementId": "task_pre_application_meeting_2", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_biodiversity_net_gain_assessment",
+      "name": "Biodiversity Net Gain Assessment – Statutory 10% BNG Metric Calculation",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_bng_after_ecology",
+          "ifPart": { "sourceElementId": "task_baseline_ecology_survey", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_public_consultation_pre_app",
+      "name": "Pre-Application Public Consultation (SCI Compliance)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_public_after_pam2",
+          "ifPart": { "sourceElementId": "task_pre_application_meeting_2", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_pre_application_meeting_3",
+      "name": "Pre-Application Meeting 3 – Final Design Review and S106 Heads of Terms",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_pam3_after_public",
+          "ifPart": { "sourceElementId": "task_public_consultation_pre_app", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_pam3_after_junction",
+          "ifPart": { "sourceElementId": "task_junction_modelling", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_pam3_after_drainage",
+          "ifPart": { "sourceElementId": "task_drainage_strategy", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_compile_environmental_statement",
+      "name": "Compile and Quality Assure Environmental Statement (All Chapters and Appendices)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_es_after_bat",
+          "ifPart": { "sourceElementId": "task_bat_survey", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_gcn",
+          "ifPart": { "sourceElementId": "task_great_crested_newt_survey", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_archaeology",
+          "ifPart": { "sourceElementId": "task_archaeological_evaluation", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_ground",
+          "ifPart": { "sourceElementId": "task_ground_investigation", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_air",
+          "ifPart": { "sourceElementId": "task_air_quality_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_noise",
+          "ifPart": { "sourceElementId": "task_noise_vibration_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_socio",
+          "ifPart": { "sourceElementId": "task_socioeconomic_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_tvia",
+          "ifPart": { "sourceElementId": "task_townscape_visual_impact", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_daylight",
+          "ifPart": { "sourceElementId": "task_daylight_sunlight_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_bng",
+          "ifPart": { "sourceElementId": "task_biodiversity_net_gain_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_es_after_pam3",
+          "ifPart": { "sourceElementId": "task_pre_application_meeting_3", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_prepare_planning_application",
+      "name": "Prepare Full Planning Application Pack (Forms, Plans, Supporting Documents)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_app_after_es",
+          "ifPart": { "sourceElementId": "task_compile_environmental_statement", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_app_after_energy",
+          "ifPart": { "sourceElementId": "task_energy_sustainability_statement", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_app_after_wind",
+          "ifPart": { "sourceElementId": "task_wind_microclimate_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_app_after_cpted",
+          "ifPart": { "sourceElementId": "task_crime_prevention_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_app_after_utilities",
+          "ifPart": { "sourceElementId": "task_utility_infrastructure_assessment", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_application_submitted",
+      "name": "Milestone: Planning Application Submitted",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_submitted",
+          "ifPart": { "sourceElementId": "task_prepare_planning_application", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_application_validation",
+      "name": "LPA Application Validation and Registration (National Validation Requirements)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_validation_after_submit",
+          "ifPart": { "sourceElementId": "milestone_application_submitted", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_assign_case_officer",
+      "name": "Assign Planning Case Officer and Acknowledgement Letter",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_officer_after_validation",
+          "ifPart": { "sourceElementId": "task_application_validation", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_statutory_consultee_notification",
+      "name": "Issue Statutory Consultee Notifications (Environment Agency, Historic England, Highways, etc.)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_consultee_after_officer",
+          "ifPart": { "sourceElementId": "task_assign_case_officer", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_public_notice_site_notice",
+      "name": "Erect Site Notice and Place Press Notice (TCPA 1990 S.65/S.71)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_notice_after_officer",
+          "ifPart": { "sourceElementId": "task_assign_case_officer", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_neighbour_notification",
+      "name": "Neighbour Notification Letters – Adjoining and Adjacent Owners",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_neighbour_after_officer",
+          "ifPart": { "sourceElementId": "task_assign_case_officer", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_representations_period",
+      "name": "Public Representation Period (21 days minimum)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_reps_after_notice",
+          "ifPart": { "sourceElementId": "task_public_notice_site_notice", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_reps_after_neighbour",
+          "ifPart": { "sourceElementId": "task_neighbour_notification", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_consultee_responses_received",
+      "name": "Receive and Log All Statutory Consultee Responses",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_responses_after_consultee",
+          "ifPart": { "sourceElementId": "task_statutory_consultee_notification", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_further_information_request",
+      "name": "Issue Regulation 25 Request for Further Environmental Information (if required)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_reg25_after_responses",
+          "ifPart": { "sourceElementId": "task_consultee_responses_received", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_applicant_response_to_reg25",
+      "name": "Applicant Submits Response to Regulation 25 Request",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_applicant_response_after_reg25",
+          "ifPart": { "sourceElementId": "task_further_information_request", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_re_consultation_on_further_info",
+      "name": "Re-Consultation on Further Environmental Information (14 days)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_reconsult_after_applicant_response",
+          "ifPart": { "sourceElementId": "task_applicant_response_to_reg25", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_s106_heads_of_terms_negotiation",
+      "name": "Negotiate Section 106 Heads of Terms (Affordable Housing, Infrastructure, BNG)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_s106_after_responses",
+          "ifPart": { "sourceElementId": "task_consultee_responses_received", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_s106_after_reps",
+          "ifPart": { "sourceElementId": "task_representations_period", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_viability_assessment",
+      "name": "Financial Viability Assessment and Independent Review",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_viability_after_s106",
+          "ifPart": { "sourceElementId": "task_s106_heads_of_terms_negotiation", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_infrastructure_levy_calculation",
+      "name": "Community Infrastructure Levy (CIL) Liability Calculation and Self-Build Exemption Check",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_cil_after_validation",
+          "ifPart": { "sourceElementId": "task_application_validation", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_case_officer_site_visit",
+      "name": "Case Officer Site Visit and Assessment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_visit_after_reps",
+          "ifPart": { "sourceElementId": "task_representations_period", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_planning_policy_assessment",
+      "name": "Planning Policy Assessment – NPPF, Local Plan and Supplementary Planning Documents",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_policy_after_responses",
+          "ifPart": { "sourceElementId": "task_consultee_responses_received", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_draft_committee_report",
+      "name": "Draft Planning Committee Report (Officer's Report)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_report_after_reconsult",
+          "ifPart": { "sourceElementId": "task_re_consultation_on_further_info", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_report_after_viability",
+          "ifPart": { "sourceElementId": "task_viability_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_report_after_policy",
+          "ifPart": { "sourceElementId": "task_planning_policy_assessment", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_report_after_visit",
+          "ifPart": { "sourceElementId": "task_case_officer_site_visit", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_report_after_cil",
+          "ifPart": { "sourceElementId": "task_infrastructure_levy_calculation", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_legal_review_committee_report",
+      "name": "Legal Officer Review of Draft Committee Report",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_legal_after_draft_report",
+          "ifPart": { "sourceElementId": "task_draft_committee_report", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_s106_agreement_draft",
+      "name": "Instruct Solicitors to Draft Section 106 Legal Agreement",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_s106_draft_after_viability",
+          "ifPart": { "sourceElementId": "task_viability_assessment", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_s106_agreement_execution",
+      "name": "Execute Section 106 Agreement (All Parties Sign)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_s106_exec_after_draft",
+          "ifPart": { "sourceElementId": "task_s106_agreement_draft", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_s106_exec_after_legal",
+          "ifPart": { "sourceElementId": "task_legal_review_committee_report", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_referral_to_secretary_of_state",
+      "name": "S.77 Referral to Secretary of State – Call-In Assessment (if triggered)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_callIn_after_legal",
+          "ifPart": { "sourceElementId": "task_legal_review_committee_report", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_committee_agenda_published",
+      "name": "Publish Planning Committee Agenda and Officer Report (5 clear working days)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_agenda_after_s106_exec",
+          "ifPart": { "sourceElementId": "task_s106_agreement_execution", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_agenda_after_callIn",
+          "ifPart": { "sourceElementId": "task_referral_to_secretary_of_state", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_planning_committee_hearing",
+      "name": "Planning Committee Hearing – Member Debate and Vote",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_committee_after_agenda",
+          "ifPart": { "sourceElementId": "task_committee_agenda_published", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_committee_decision",
+      "name": "Milestone: Committee Decision Made",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_committee",
+          "ifPart": { "sourceElementId": "task_planning_committee_hearing", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_issue_decision_notice",
+      "name": "Issue Decision Notice (Grant or Refusal) with Conditions",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_decision_after_committee",
+          "ifPart": { "sourceElementId": "milestone_committee_decision", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_register_decision",
+      "name": "Register Decision on Planning Register (Public Record)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_register_after_decision",
+          "ifPart": { "sourceElementId": "task_issue_decision_notice", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_judicial_review_window",
+      "name": "Judicial Review Challenge Window (6 weeks from decision)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_jr_after_decision",
+          "ifPart": { "sourceElementId": "task_issue_decision_notice", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_permission_granted",
+      "name": "Milestone: Planning Permission Granted and Unchallenged",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_granted",
+          "ifPart": { "sourceElementId": "task_judicial_review_window", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_milestone_granted_register",
+          "ifPart": { "sourceElementId": "task_register_decision", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_discharge_pre_commencement_conditions",
+      "name": "Submit and Obtain Approval of Pre-Commencement Planning Conditions",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_discharge_after_granted",
+          "ifPart": { "sourceElementId": "milestone_permission_granted", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_construction_management_plan",
+      "name": "Prepare and Approve Construction Management Plan (CMP)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_cmp_after_discharge",
+          "ifPart": { "sourceElementId": "task_discharge_pre_commencement_conditions", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_ecological_mitigation_implementation",
+      "name": "Implement Pre-Construction Ecological Mitigation (Habitat Clearance Protocol, Translocation)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_ecomit_after_discharge",
+          "ifPart": { "sourceElementId": "task_discharge_pre_commencement_conditions", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_biodiversity_net_gain_secure",
+      "name": "Register BNG Habitat Management and Monitoring Plan on Natural England Portal",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_bng_secure_after_discharge",
+          "ifPart": { "sourceElementId": "task_discharge_pre_commencement_conditions", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_cil_commencement_notice",
+      "name": "Submit CIL Commencement Notice and Pay Any Immediate CIL Instalment",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_cil_notice_after_cmp",
+          "ifPart": { "sourceElementId": "task_construction_management_plan", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_construction_commenced",
+      "name": "Milestone: Construction Commenced",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_milestone_construction_cmp",
+          "ifPart": { "sourceElementId": "task_construction_management_plan", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_milestone_construction_eco",
+          "ifPart": { "sourceElementId": "task_ecological_mitigation_implementation", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_milestone_construction_bng",
+          "ifPart": { "sourceElementId": "task_biodiversity_net_gain_secure", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_milestone_construction_cil",
+          "ifPart": { "sourceElementId": "task_cil_commencement_notice", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_discharge_construction_conditions",
+      "name": "Discharge Ongoing Construction-Phase Conditions (Materials, Samples, Levels)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_construction_conditions_after_commence",
+          "ifPart": { "sourceElementId": "milestone_construction_commenced", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_monitoring_reports",
+      "name": "Submit Construction Ecological Monitoring Reports (Annual)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_monitoring_after_commence",
+          "ifPart": { "sourceElementId": "milestone_construction_commenced", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_discharge_occupation_conditions",
+      "name": "Discharge Pre-Occupation Conditions (Highways Adoption, Landscaping, Fire Safety)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_occupation_after_construction",
+          "ifPart": { "sourceElementId": "task_discharge_construction_conditions", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_s106_obligations_trigger",
+      "name": "Confirm S106 Obligations Triggered on Occupation (Affordable Housing Transfer, Contributions)",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_s106_trigger_after_occupation",
+          "ifPart": { "sourceElementId": "task_discharge_occupation_conditions", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "task_bng_monitoring_year1",
+      "name": "Year 1 BNG Habitat Monitoring Report and Submission to Natural England",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_bng_yr1_after_monitoring",
+          "ifPart": { "sourceElementId": "task_monitoring_reports", "standardEvent": "COMPLETED" }
+        }
+      ]
+    },
+    {
+      "id": "milestone_case_closed",
+      "name": "Milestone: Case Closed – Development Complete and All Obligations Discharged",
+      "elementType": "MILESTONE",
+      "entryCriteria": [
+        {
+          "entryId": "entry_case_closed_s106",
+          "ifPart": { "sourceElementId": "task_s106_obligations_trigger", "standardEvent": "COMPLETED" }
+        },
+        {
+          "entryId": "entry_case_closed_bng",
+          "ifPart": { "sourceElementId": "task_bng_monitoring_year1", "standardEvent": "COMPLETED" }
+        }
+      ]
+    }
+  ]
+}
