@@ -1,0 +1,33 @@
+##connect the DB
+cd C:/Program Files/PostgreSQL/18/bin/
+run "C:/Program Files/PostgreSQL/18/bin/psql.exe"
+postgres-# psql -U postgres -h localhost -p 5432
+
+
+##start prisma client
+cd C:\Users\Aruna\projects\case_management_headless>
+npx prisma studio
+
+##start the server 
+
+cd C:\Users\Aruna\projects\case_management_headless> 
+npm start
+
+## start the UI
+cd projects/case_management_ui
+node server.js
+
+
+## Case Management MCP server running on stdio (Powershell)
+cd C:\Users\Aruna\projects\case_management_headless> 
+npm run mcp:start    # starts the stdio MCP server
+
+
+## MCP inspector (Powershell)
+cd C:\Users\Aruna\projects\case_management_headless
+npx @modelcontextprotocol/inspector node dist/mcp-server.js
+
+
+##start the agent (Powershell)
+cd C:\Users\Aruna\projects\case_management_agents>
+ .\run_app.ps1

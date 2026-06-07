@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "id": "defs_casePlanModel_1",
+  "name": "Loan Approval Case Model",
+  "targetNamespace": "http://example.com/cmmn",
+
+  "planItems": [
+    {
+      "id": "humanTask_2",
+      "elementId": "humanTask_2",
+      "elementType": "TASK",
+      "name": "Verify Docs"
+    },
+    {
+      "id": "humanTask_3",
+      "elementId": "humanTask_3",
+      "elementType": "TASK",
+      "name": "Credit Check",
+      "entryCriteria": [
+        {
+          "ifPart": {
+            "sourceElementId": "humanTask_2",
+            "standardEvent": "COMPLETED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "humanTask_4",
+      "elementId": "humanTask_4",
+      "elementType": "TASK",
+      "name": "Final Approval",
+      "entryCriteria": [
+        {
+          "ifPart": {
+            "sourceElementId": "humanTask_3",
+            "standardEvent": "COMPLETED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "milestone_8",
+      "elementId": "milestone_8",
+      "elementType": "MILESTONE",
+      "name": "Loan Approved",
+      "entryCriteria": [
+        {
+          "ifPart": {
+            "sourceElementId": "humanTask_4",
+            "standardEvent": "COMPLETED"
+          }
+        }
+      ]
+    }
+  ],
+
+  "caseModels": [
+    {
+      "id": "case_casePlanModel_1",
+      "name": "Loan Approval Case Model",
+      "casePlanModel": {
+        "id": "casePlanModel_1",
+        "name": "Loan Approval Case Model",
+        "autoComplete": true,
+        "planItems": [
+          { "id": "humanTask_2", "name": "Verify Docs",    "definitionRef": "def_humanTask_2" },
+          { "id": "humanTask_3", "name": "Credit Check",   "definitionRef": "def_humanTask_3", "entryCriteria": [{ "id": "ec_1", "sentryRef": "sentry_7" }] },
+          { "id": "humanTask_4", "name": "Final Approval", "definitionRef": "def_humanTask_4", "entryCriteria": [{ "id": "ec_2", "sentryRef": "sentry_5" }] },
+          { "id": "milestone_8", "name": "Loan Approved",  "definitionRef": "def_milestone_8", "entryCriteria": [{ "id": "ec_3", "sentryRef": "sentry_6" }] }
+        ],
+        "planItemDefinitions": [
+          { "id": "def_humanTask_2", "name": "Verify Docs",    "type": "humanTask",  "isBlocking": true, "performerRef": "reviewer" },
+          { "id": "def_humanTask_3", "name": "Credit Check",   "type": "humanTask",  "isBlocking": true, "performerRef": "analyst"  },
+          { "id": "def_humanTask_4", "name": "Final Approval", "type": "humanTask",  "isBlocking": true, "performerRef": "manager"  },
+          { "id": "def_milestone_8", "name": "Loan Approved",  "type": "milestone" }
+        ],
+        "sentries": [
+          { "id": "sentry_7", "name": "S1 - Docs Done",      "onParts": [{ "id": "op_1", "sourceRef": "humanTask_2", "standardEvent": "complete" }] },
+          { "id": "sentry_5", "name": "S2 - Check Done",     "onParts": [{ "id": "op_2", "sourceRef": "humanTask_3", "standardEvent": "complete" }] },
+          { "id": "sentry_6", "name": "S3 - Decision Made",  "onParts": [{ "id": "op_3", "sourceRef": "humanTask_4", "standardEvent": "complete" }] }
+        ]
+      }
+    }
+  ]
+}

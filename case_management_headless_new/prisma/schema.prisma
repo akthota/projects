@@ -1,0 +1,303 @@
+// Prisma schema — Headless Multi-Tenant CMMN 1.1 Engine
+// Strategy: Shared Database, Tenant-ID Discriminator Column
+// Every execution table carries tenantId; every query must filter by tenantId.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Tenant ───────────────────────────────────────────────────────────────────
+
+model Tenant {
+  id          String           @id @default(uuid())
+  name        String
+  createdAt   DateTime         @default(now())
+
+  definitions CaseDefinition[]
+}
+
+// ─── Case Definition ──────────────────────────────────────────────────────────
+
+model CaseDefinition {
+  id                 String         @id @default(uuid())
+  tenantId           String
+  name               String
+  key                String         // human-readable slug, e.g. "loan-origination"
+  version            Int            @default(1)
+  targetNamespace    String         // required per CMMN 1.1 spec
+  expressionLanguage String         @default("FEEL")
+  exporter           String?
+  exporterVersion    String?
+  author             String?
+  jsonDefinition     Json           // raw CMMN 1.1 Definitions JSON blob
+  createdAt          DateTime       @default(now())
+
+  tenant             Tenant         @relation(fields: [tenantId], references: [id])
+  caseInstances      CaseInstance[]
+
+  @@unique([tenantId, key, version])
+  @@index([tenantId])
+}
+
+// ─── Case Instance ────────────────────────────────────────────────────────────
+
+enum CaseInstanceState {
+  ACTIVE
+  COMPLETED
+  TERMINATED
+  SUSPENDED
+}
+
+model CaseInstance {
+  id                   String              @id @default(uuid())
+  tenantId             String
+  caseDefinitionId     String
+  name                 String?
+  state                CaseInstanceState   @default(ACTIVE)
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  caseDefinition       CaseDefinition      @relation(fields: [caseDefinitionId], references: [id])
+  roleAssignments      CaseRoleAssignment[]
+  caseFileItems        CaseFileItemInstance[]
+  casePlanModel        CasePlanModelInstance?
+  planItems            PlanItemInstance[]
+  auditLogs            AuditLog[]
+
+  @@index([tenantId])
+  @@index([tenantId, state])
+  @@index([tenantId, caseDefinitionId])
+}
+
+// ─── Case Role Assignment ─────────────────────────────────────────────────────
+
+model CaseRoleAssignment {
+  id             String       @id @default(uuid())
+  tenantId       String
+  caseInstanceId String
+  roleId         String       // role definition ID from CMMN JSON
+  roleName       String?
+  userId         String       // assigned user / actor
+  createdAt      DateTime     @default(now())
+
+  caseInstance   CaseInstance @relation(fields: [caseInstanceId], references: [id])
+
+  @@index([tenantId])
+  @@index([tenantId, caseInstanceId])
+}
+
+// ─── Case Plan Model Instance ─────────────────────────────────────────────────
+// Root container for the runtime plan structure; one per CaseInstance.
+
+model CasePlanModelInstance {
+  id             String       @id @default(uuid())
+  tenantId       String
+  caseInstanceId String       @unique
+  elementId      String       // casePlanModel id from CMMN JSON definition
+  name           String?
+  autoComplete   Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  caseInstance   CaseInstance @relation(fields: [caseInstanceId], references: [id])
+
+  @@index([tenantId])
+}
+
+// ─── Case File Item Instance ──────────────────────────────────────────────────
+
+enum Multiplicity {
+  ZeroOrOne
+  ExactlyOne
+  ZeroOrMore
+  OneOrMore
+  Unspecified
+  Unknown
+}
+
+enum CaseFileItemState {
+  UNDEFINED
+  AVAILABLE
+  DISCARDED
+}
+
+model CaseFileItemInstance {
+  id             String               @id @default(uuid())
+  tenantId       String
+  caseInstanceId String
+  definitionRef  String?              // CaseFileItemDefinition id from CMMN JSON
+  name           String
+  multiplicity   Multiplicity         @default(Unspecified)
+  state          CaseFileItemState    @default(UNDEFINED)
+  data           Json?                // arbitrary payload / document reference
+  // Graph structure support
+  sourceRef      String?              // reference to source item id
+  targetRef      String?              // reference to target item id
+  parentId       String?              // parent CaseFileItemInstance (self-ref)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  caseInstance   CaseInstance         @relation(fields: [caseInstanceId], references: [id])
+  parent         CaseFileItemInstance?  @relation("CaseFileItemChildren", fields: [parentId], references: [id])
+  children       CaseFileItemInstance[] @relation("CaseFileItemChildren")
+
+  @@index([tenantId])
+  @@index([tenantId, caseInstanceId])
+}
+
+// ─── Plan Item Instance ───────────────────────────────────────────────────────
+
+enum PlanItemElementType {
+  HUMAN_TASK
+  CASE_TASK
+  PROCESS_TASK
+  DECISION_TASK
+  STAGE
+  MILESTONE
+  TIMER_EVENT_LISTENER
+  USER_EVENT_LISTENER
+}
+
+enum PlanItemState {
+  AVAILABLE
+  ENABLED
+  DISABLED
+  ACTIVE
+  COMPLETED
+  FAILED
+  TERMINATED
+  SUSPENDED
+}
+
+model PlanItemInstance {
+  id               String              @id @default(uuid())
+  tenantId         String
+  caseInstanceId   String
+  elementId        String              // PlanItemDefinition id from CMMN JSON
+  name             String
+  elementType      PlanItemElementType
+  state            PlanItemState       @default(AVAILABLE)
+  parentId         String?             // nullable link to parent Stage PlanItemInstance
+  isManualActivation Boolean           @default(false)
+  itemControl      Json?               // RepetitionRule, RequiredRule, ManualActivationRule
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  caseInstance     CaseInstance        @relation(fields: [caseInstanceId], references: [id])
+  parent           PlanItemInstance?   @relation("PlanItemChildren", fields: [parentId], references: [id])
+  children         PlanItemInstance[]  @relation("PlanItemChildren")
+  entrySentries    SentryInstance[]    @relation("EntrySentries")
+  exitSentries     SentryInstance[]    @relation("ExitSentries")
+  auditLogs        AuditLog[]
+
+  @@index([tenantId])
+  @@index([tenantId, caseInstanceId])
+  @@index([tenantId, caseInstanceId, state])
+}
+
+// ─── Sentry Instance ──────────────────────────────────────────────────────────
+// Tracks dynamic trigger requirements.
+// A sentry fires when ALL its OnParts are satisfied AND its ifPart is true.
+// EntryCriteria / ExitCriteria arrays use OR semantics.
+
+model SentryInstance {
+  id                   String            @id @default(uuid())
+  tenantId             String
+  planItemInstanceId   String?           // nullable — may be scoped to stage or case level
+  sentryRef            String            // sentry definition id from CMMN JSON
+  isEntryCriterion     Boolean           // true = EntryCriterion, false = ExitCriterion
+  ifPartCondition      String?           // FEEL expression; null = no guard
+  isFired              Boolean           @default(false)
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  planItemEntry        PlanItemInstance? @relation("EntrySentries", fields: [planItemInstanceId], references: [id], map: "sentry_entry_fk")
+  planItemExit         PlanItemInstance? @relation("ExitSentries", fields: [planItemInstanceId], references: [id], map: "sentry_exit_fk")
+  onParts              OnPart[]
+
+  @@index([tenantId])
+  @@index([tenantId, planItemInstanceId])
+}
+
+// ─── OnPart ───────────────────────────────────────────────────────────────────
+
+enum StandardEvent {
+  create
+  enable
+  manualStart
+  start
+  disable
+  reenable
+  complete
+  fault
+  terminate
+  exit
+  suspend
+  resume
+  addChild
+  addReference
+  removeChild
+  removeReference
+  replace
+  update
+  delete
+}
+
+enum OnPartType {
+  PlanItemOnPart
+  CaseFileItemOnPart
+}
+
+model OnPart {
+  id                     String          @id @default(uuid())
+  tenantId               String
+  sentryId               String
+  type                   OnPartType
+  sourcePlanItemId       String?
+  standardEvent          StandardEvent?
+  sourceCaseFileItemId   String?
+  caseFileItemTransition StandardEvent?
+  isSatisfied            Boolean         @default(false)
+  createdAt              DateTime        @default(now())
+
+  sentry                 SentryInstance  @relation(fields: [sentryId], references: [id])
+
+  @@index([tenantId])
+  @@index([tenantId, sentryId])
+}
+
+// ─── Audit Log ────────────────────────────────────────────────────────────────
+// Immutable, append-only event log scoped to tenant + case.
+
+enum AuditAction {
+  CASE_STATE_CHANGE
+  PLAN_ITEM_TRANSITION
+  CASE_FILE_ITEM_CHANGE
+  SENTRY_FIRED
+}
+
+model AuditLog {
+  id               String            @id @default(uuid())
+  tenantId         String
+  caseInstanceId   String
+  planItemId       String?
+  action           AuditAction
+  fromState        String?
+  toState          String?
+  triggeredBy      String            // userId or "engine:sentry" or "system"
+  payload          Json              @default("{}")
+  occurredAt       DateTime          @default(now())
+
+  caseInstance     CaseInstance      @relation(fields: [caseInstanceId], references: [id])
+  planItem         PlanItemInstance? @relation(fields: [planItemId], references: [id])
+
+  @@index([tenantId])
+  @@index([tenantId, caseInstanceId])
+  @@index([tenantId, caseInstanceId, action])
+  @@index([occurredAt])
+}

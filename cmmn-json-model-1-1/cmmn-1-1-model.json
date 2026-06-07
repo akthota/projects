@@ -1,0 +1,1525 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://www.omg.org/spec/CMMN/1.1/schema.json",
+  "title": "CMMN 1.1 Definitions",
+  "description": "Root schema for the CMMN 1.1 Definitions element \u2014 top-level container for all CMMN artifacts per OMG CMMN 1.1 spec.",
+  "type": "object",
+  "required": [
+    "targetNamespace"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for this Definitions element."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name for the Definitions container."
+    },
+    "targetNamespace": {
+      "type": "string",
+      "format": "uri",
+      "description": "Namespace URI identifying all elements in this Definitions. Required per spec section 2.2."
+    },
+    "expressionLanguage": {
+      "type": "string",
+      "description": "Default expression language URI. Defaults to FEEL.",
+      "default": "http://www.omg.org/spec/FEEL/20140401"
+    },
+    "exporter": {
+      "type": "string",
+      "description": "Tool or application that exported this model."
+    },
+    "exporterVersion": {
+      "type": "string",
+      "description": "Version of the exporting tool."
+    },
+    "author": {
+      "type": "string",
+      "description": "Author or organization responsible for this model."
+    },
+    "documentation": {
+      "$ref": "#/$defs/Documentation"
+    },
+    "imports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Import"
+      }
+    },
+    "caseModels": {
+      "type": "array",
+      "description": "Case model definitions.",
+      "items": {
+        "$ref": "#/$defs/Case"
+      }
+    },
+    "processes": {
+      "type": "array",
+      "description": "External Process definitions.",
+      "items": {
+        "$ref": "#/$defs/Process"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "description": "External Decision definitions.",
+      "items": {
+        "$ref": "#/$defs/Decision"
+      }
+    },
+    "caseFileItemDefinitions": {
+      "type": "array",
+      "description": "Reusable CaseFileItemDefinitions.",
+      "items": {
+        "$ref": "#/$defs/CaseFileItemDefinition"
+      }
+    },
+    "cmmndi": {
+      "$ref": "#/$defs/CMMNDI"
+    },
+    "extensionElements": {
+      "$ref": "#/$defs/ExtensionElements"
+    }
+  },
+  "$defs": {
+    "CMMNElement": {
+      "type": "object",
+      "description": "Abstract base for all CMMN elements. Provides id, name, documentation, extensionElements inherited via allOf.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier within the enclosing Definitions."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable name."
+        },
+        "documentation": {
+          "$ref": "#/$defs/Documentation"
+        },
+        "extensionElements": {
+          "$ref": "#/$defs/ExtensionElements"
+        }
+      }
+    },
+    "Documentation": {
+      "type": "object",
+      "description": "Human-readable documentation for a CMMN element.",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Documentation text content."
+        },
+        "textFormat": {
+          "type": "string",
+          "description": "MIME type of text (e.g. text/plain, text/html).",
+          "default": "text/plain"
+        }
+      }
+    },
+    "ExtensionElements": {
+      "type": "object",
+      "description": "Container for vendor/tool-specific extensions.",
+      "additionalProperties": false,
+      "properties": {
+        "any": {
+          "type": "array",
+          "description": "Arbitrary extension objects.",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "Import": {
+      "type": "object",
+      "description": "Declares an external resource imported into this Definitions.",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "importType"
+      ],
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "format": "uri",
+          "description": "Target namespace URI of the imported resource."
+        },
+        "location": {
+          "type": "string",
+          "description": "Optional URI hint for locating the resource."
+        },
+        "importType": {
+          "type": "string",
+          "format": "uri",
+          "description": "URI identifying the type/format of the imported resource."
+        }
+      }
+    },
+    "MultiplicityEnum": {
+      "type": "string",
+      "description": "Allowed multiplicity values for CaseFileItems per CMMN 1.1 spec Table 5.2.",
+      "enum": [
+        "ZeroOrOne",
+        "ZeroOrMore",
+        "ExactlyOne",
+        "OneOrMore",
+        "Unspecified",
+        "Unknown"
+      ]
+    },
+    "Expression": {
+      "type": "object",
+      "description": "A typed expression evaluated using the Definitions expression language (default: FEEL).",
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "type": "string",
+          "description": "Optional URI overriding the default expression language."
+        },
+        "body": {
+          "type": "string",
+          "description": "Expression text evaluated at runtime."
+        }
+      }
+    },
+    "Property": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A named, typed property on a CaseFileItemDefinition or Task.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "type": {
+              "type": "string",
+              "description": "QName of the data type (e.g. xsd:string)."
+            }
+          }
+        }
+      ]
+    },
+    "CaseFileItemDefinition": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "Reusable type for CaseFileItems specifying data structure and multiplicity.",
+          "additionalProperties": false,
+          "required": [
+            "definitionType"
+          ],
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "definitionType": {
+              "type": "string",
+              "format": "uri",
+              "description": "URI identifying the case file item type."
+            },
+            "structureRef": {
+              "type": "string",
+              "description": "QName reference to the data structure defining item content."
+            },
+            "multiplicity": {
+              "$ref": "#/$defs/MultiplicityEnum",
+              "description": "How many instances may exist in the case file."
+            },
+            "importRef": {
+              "type": "string",
+              "description": "Reference to Import whose namespace declares the structureRef type."
+            },
+            "properties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Property"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Case": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A Case model \u2014 the central CMMN artefact. Contains CasePlanModel, CaseRoles, CaseFile, and input/output parameters. CMMN 1.1 spec section 5.2.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "caseRoles": {
+              "type": "array",
+              "description": "Roles participants may perform in this Case.",
+              "items": {
+                "$ref": "#/$defs/CaseRole"
+              }
+            },
+            "caseFileModel": {
+              "$ref": "#/$defs/CaseFile",
+              "description": "The CaseFile holding information items managed during execution."
+            },
+            "casePlanModel": {
+              "$ref": "#/$defs/CasePlanModel",
+              "description": "Root Stage forming the plan-item hierarchy for this Case."
+            },
+            "inputs": {
+              "type": "array",
+              "description": "Data inputs accepted at instantiation.",
+              "items": {
+                "$ref": "#/$defs/CaseParameter"
+              }
+            },
+            "outputs": {
+              "type": "array",
+              "description": "Data outputs produced upon completion.",
+              "items": {
+                "$ref": "#/$defs/CaseParameter"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CaseRole": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A role a participant may perform in a Case. CMMN 1.1 spec section 5.2.3.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true
+          }
+        }
+      ]
+    },
+    "CaseFile": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "The information model of a Case. Holds CaseFileItems storing data and documents. CMMN 1.1 spec section 5.1.3.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "caseFileItems": {
+              "type": "array",
+              "description": "CaseFileItems comprising this Case File.",
+              "items": {
+                "$ref": "#/$defs/CaseFileItem"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CaseFileItem": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A named, typed slot in the Case File. Typed by a CaseFileItemDefinition; may have child items. CMMN 1.1 spec section 5.1.3.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "definitionRef": {
+              "type": "string",
+              "description": "Reference (by id) to the CaseFileItemDefinition typing this item."
+            },
+            "multiplicity": {
+              "$ref": "#/$defs/MultiplicityEnum",
+              "description": "Instance-level multiplicity override."
+            },
+            "sourceRef": {
+              "type": "array",
+              "description": "References to CaseFileItems this item is derived from.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "targetRef": {
+              "type": "array",
+              "description": "References to CaseFileItems this item propagates to.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "children": {
+              "type": "array",
+              "description": "Nested child CaseFileItems.",
+              "items": {
+                "$ref": "#/$defs/CaseFileItem"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CaseParameter": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "Named input or output parameter for a Case, bound to a CaseFileItem. CMMN 1.1 spec section 5.4.7.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "bindingRef": {
+              "type": "string",
+              "description": "Reference (by id) to the bound CaseFileItem."
+            },
+            "bindingRefinement": {
+              "type": "string",
+              "description": "Optional expression refining the binding target."
+            }
+          }
+        }
+      ]
+    },
+    "PlanItemControl": {
+      "type": "object",
+      "description": "Controls lifecycle behaviour of a PlanItem \u2014 repetition, required completion, manual activation. CMMN 1.1 spec section 5.4.4.",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "repetitionRule": {
+          "$ref": "#/$defs/RepetitionRule"
+        },
+        "requiredRule": {
+          "$ref": "#/$defs/RequiredRule"
+        },
+        "manualActivationRule": {
+          "$ref": "#/$defs/ManualActivationRule"
+        }
+      }
+    },
+    "RepetitionRule": {
+      "type": "object",
+      "description": "Conditions under which a PlanItem may repeat. CMMN 1.1 spec section 5.4.4.1.",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/Expression",
+          "description": "Boolean expression controlling whether a new repetition is created."
+        }
+      }
+    },
+    "RequiredRule": {
+      "type": "object",
+      "description": "Declares whether PlanItem completion is required for parent Stage auto-complete. CMMN 1.1 spec section 5.4.4.2.",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/Expression",
+          "description": "Boolean \u2014 when true this PlanItem is required."
+        }
+      }
+    },
+    "ManualActivationRule": {
+      "type": "object",
+      "description": "Specifies whether a PlanItem requires manual activation instead of automatic enabling. CMMN 1.1 spec section 5.4.4.3.",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/Expression",
+          "description": "Boolean \u2014 when true the PlanItem requires manual activation."
+        }
+      }
+    },
+    "PlanItemDefinition": {
+      "description": "Union type for all concrete PlanItemDefinitions (Task, Stage, Milestone, EventListener). CMMN 1.1 spec section 5.4.1.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Task"
+        },
+        {
+          "$ref": "#/$defs/Stage"
+        },
+        {
+          "$ref": "#/$defs/Milestone"
+        },
+        {
+          "$ref": "#/$defs/EventListener"
+        }
+      ]
+    },
+    "PlanItem": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "An occurrence of a PlanItemDefinition within a Stage or CasePlanModel. Carries entry/exit criteria and optional control overrides. CMMN 1.1 spec section 5.4.",
+          "additionalProperties": false,
+          "required": [
+            "definitionRef"
+          ],
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "definitionRef": {
+              "type": "string",
+              "description": "Reference (by id) to the PlanItemDefinition this PlanItem instantiates."
+            },
+            "entryCriteria": {
+              "type": "array",
+              "description": "Named entry criteria (EntryCriterion) that reference Sentries. All criteria use OR semantics: the PlanItem activates when ANY criterion's Sentry fires. An empty array means the item is available immediately when its parent is active.",
+              "items": {
+                "$ref": "#/$defs/EntryCriterion"
+              }
+            },
+            "exitCriteria": {
+              "type": "array",
+              "description": "Named exit criteria (ExitCriterion) that reference Sentries. When ANY referenced Sentry fires, the PlanItem is forced to TERMINATED. Exit criteria model exceptional termination flows.",
+              "items": {
+                "$ref": "#/$defs/ExitCriterion"
+              }
+            },
+            "itemControl": {
+              "$ref": "#/$defs/PlanItemControl",
+              "description": "Override of the PlanItemControl defined on the PlanItemDefinition."
+            }
+          }
+        }
+      ]
+    },
+    "CasePlanModel": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "Root Stage of a Case \u2014 top-level container for PlanItems, Sentries, and nested Stages. CMMN 1.1 spec section 5.3.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "planItems": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PlanItem"
+              }
+            },
+            "sentries": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Sentry"
+              }
+            },
+            "planItemDefinitions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PlanItemDefinition"
+              }
+            },
+            "autoComplete": {
+              "type": "boolean",
+              "default": false,
+              "description": "Completes automatically when all required PlanItems reach a terminal state."
+            },
+            "exitCriteria": {
+              "type": "array",
+              "description": "Exit criteria for the CasePlanModel itself \u2014 terminates the whole case when any fires.",
+              "items": {
+                "$ref": "#/$defs/ExitCriterion"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Sentry": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A Sentry is the combination of an event trigger (OnPart) and an optional boolean guard (IfPart) that together determine when a PlanItem may transition. A Sentry fires when ALL its OnParts have fired AND its IfPart (if present) evaluates to true. At least one of onParts or ifPart must be present. CMMN 1.1 spec section 5.4.6.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "onParts": {
+              "type": "array",
+              "description": "One or more OnParts. Each specifies a single source element and the transition that must occur. All OnParts must fire before the Sentry can fire (AND semantics). Items are typed as either PlanItemOnPart or CaseFileItemOnPart.",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PlanItemOnPart"
+                  },
+                  {
+                    "$ref": "#/$defs/CaseFileItemOnPart"
+                  }
+                ]
+              }
+            },
+            "ifPart": {
+              "$ref": "#/$defs/IfPart",
+              "description": "Optional boolean expression guard evaluated after all OnParts have fired."
+            }
+          }
+        }
+      ]
+    },
+    "PlanItemOnPart": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/OnPart"
+        },
+        {
+          "type": "object",
+          "description": "An OnPart that fires when a referenced PlanItem undergoes a specified lifecycle transition. The sourceRef identifies the PlanItem; standardEvent names the transition. CMMN 1.1 spec section 5.4.6.1.",
+          "additionalProperties": false,
+          "required": [
+            "sourceRef",
+            "standardEvent"
+          ],
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "sourceRef": true,
+            "standardEvent": {
+              "$ref": "#/$defs/PlanItemTransition",
+              "description": "The PlanItem lifecycle transition that fires this OnPart."
+            }
+          }
+        }
+      ]
+    },
+    "CaseFileItemOnPart": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/OnPart"
+        },
+        {
+          "type": "object",
+          "description": "An OnPart that fires when a referenced CaseFileItem undergoes a specified state transition. The sourceRef identifies the CaseFileItem; standardEvent names the transition. CMMN 1.1 spec section 5.4.6.2.",
+          "additionalProperties": false,
+          "required": [
+            "sourceRef",
+            "standardEvent"
+          ],
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "sourceRef": true,
+            "standardEvent": {
+              "$ref": "#/$defs/CaseFileItemTransition",
+              "description": "The CaseFileItem transition that fires this OnPart."
+            }
+          }
+        }
+      ]
+    },
+    "IfPart": {
+      "type": "object",
+      "description": "The condition half of a Sentry. Evaluated after all OnParts fire; the Sentry fires only when this expression also returns true. If absent the Sentry fires on OnParts alone. If present with no OnParts, it acts as a pure condition poll. CMMN 1.1 spec section 5.4.6.3.",
+      "additionalProperties": false,
+      "required": [
+        "condition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Optional unique identifier for this IfPart."
+        },
+        "condition": {
+          "$ref": "#/$defs/Expression",
+          "description": "Boolean guard expression evaluated at runtime."
+        }
+      }
+    },
+    "Task": {
+      "description": "Union type for all concrete Task subtypes. A Task is a PlanItemDefinition representing a unit of work \u2014 human, sub-case, process, or decision. Branch on the presence of type-discriminating properties. CMMN 1.1 spec section 5.4.7.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HumanTask"
+        },
+        {
+          "$ref": "#/$defs/CaseTask"
+        },
+        {
+          "$ref": "#/$defs/ProcessTask"
+        },
+        {
+          "$ref": "#/$defs/DecisionTask"
+        }
+      ]
+    },
+    "Stage": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/PlanFragment"
+        },
+        {
+          "type": "object",
+          "description": "A PlanItemDefinition grouping PlanItems into a coherent execution phase. Extends PlanFragment with autoComplete and an optional PlanningTable for discretionary items. CMMN 1.1 spec section 5.4.5.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "planItems": true,
+            "sentries": true,
+            "planItemDefinitions": true,
+            "autoComplete": {
+              "type": "boolean",
+              "default": false,
+              "description": "Completes automatically when all required PlanItems reach a terminal state."
+            },
+            "defaultControl": {
+              "$ref": "#/$defs/PlanItemControl",
+              "description": "Default PlanItemControl for PlanItems referencing this Stage."
+            },
+            "planningTable": {
+              "$ref": "#/$defs/PlanningTable",
+              "description": "Optional PlanningTable listing discretionary items a planner may add within this Stage at runtime."
+            }
+          }
+        }
+      ]
+    },
+    "Milestone": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A significant point in case execution. No procedural behaviour \u2014 transitions to COMPLETED when entry criteria fire. CMMN 1.1 spec section 5.4.3.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "defaultControl": {
+              "$ref": "#/$defs/PlanItemControl"
+            }
+          }
+        }
+      ]
+    },
+    "EventListener": {
+      "description": "Union type for EventListener subtypes. An EventListener is a PlanItemDefinition that completes when a specific event occurs (timer elapsed or user-raised). CMMN 1.1 spec section 5.4.2.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TimerEventListener"
+        },
+        {
+          "$ref": "#/$defs/UserEventListener"
+        }
+      ]
+    },
+    "PlanItemTransition": {
+      "type": "string",
+      "description": "All valid PlanItem lifecycle transitions per CMMN 1.1 spec Table 5.19. Used in PlanItemOnPart.standardEvent to identify which transition fires a Sentry.\nKey transitions: create\u2192available, enable\u2192enabled, manualStart\u2192active, start\u2192active, complete\u2192completed, terminate\u2192terminated, suspend\u2192suspended, resume\u2192active, exit\u2192terminated, fault\u2192failed, reactivate\u2192active.",
+      "enum": [
+        "close",
+        "complete",
+        "create",
+        "disable",
+        "enable",
+        "exit",
+        "fault",
+        "manualStart",
+        "occur",
+        "parentResume",
+        "parentSuspend",
+        "reactivate",
+        "reenable",
+        "resume",
+        "start",
+        "suspend",
+        "terminate"
+      ]
+    },
+    "CaseFileItemTransition": {
+      "type": "string",
+      "description": "All valid CaseFileItem state transitions per CMMN 1.1 spec Table 5.3. Used in CaseFileItemOnPart.standardEvent.",
+      "enum": [
+        "addChild",
+        "addReference",
+        "create",
+        "delete",
+        "removeChild",
+        "removeReference",
+        "replace",
+        "update"
+      ]
+    },
+    "Process": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "External BPMN Process invocable by a ProcessTask.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "implementationType": {
+              "type": "string",
+              "description": "URI identifying the implementation technology."
+            },
+            "externalRef": {
+              "type": "string",
+              "description": "Reference to the external process definition."
+            }
+          }
+        }
+      ]
+    },
+    "Decision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "External DMN Decision invocable by a DecisionTask.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "implementationType": {
+              "type": "string",
+              "description": "URI identifying the implementation technology."
+            },
+            "externalRef": {
+              "type": "string",
+              "description": "Reference to the external decision definition."
+            }
+          }
+        }
+      ]
+    },
+    "CMMNDI": {
+      "type": "object",
+      "description": "Root container for CMMN Diagram Interchange (CMMNDI) data. Holds one CMMNDiagram per Case model visualised. CMMNDI is optional on a Definitions but must be present for any tool that renders visual layouts. CMMNDI spec section 6.1.",
+      "additionalProperties": false,
+      "properties": {
+        "cmmnDiagrams": {
+          "type": "array",
+          "description": "Array of CMMNDiagram instances, one per Case being visualised.",
+          "items": {
+            "$ref": "#/$defs/CMMNDiagram"
+          }
+        }
+      }
+    },
+    "CMMNDiagram": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "Wrapper for the visual layout of a single Case model. Contains an ordered collection of CMMNShape and CMMNEdge elements that position CMMN model elements on a 2D canvas. Corresponds to CMMNDiagram in the CMMNDI spec section 6.2.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "cmmnElementRef": {
+              "type": "string",
+              "description": "Reference (by id) to the Case element whose layout this diagram describes."
+            },
+            "size": {
+              "$ref": "#/$defs/Bounds",
+              "description": "Overall canvas bounding box. Defines the usable drawing area dimensions."
+            },
+            "diagramElements": {
+              "type": "array",
+              "description": "Ordered list of CMMNShape and CMMNEdge elements. Tools render these in array order; elements later in the array are drawn on top.",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/CMMNShape"
+                  },
+                  {
+                    "$ref": "#/$defs/CMMNEdge"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CMMNShape": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A visual shape within a CMMNDiagram representing one CMMN plan or case file item element. The shape references its model element via cmmnElementRef and is positioned by a mandatory Bounds rectangle. CMMNDI spec section 6.3.",
+          "additionalProperties": false,
+          "required": [
+            "cmmnElementRef",
+            "bounds"
+          ],
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "cmmnElementRef": {
+              "type": "string",
+              "description": "Reference (by id) to the CMMN model element this shape visualises."
+            },
+            "bounds": {
+              "$ref": "#/$defs/Bounds",
+              "description": "Mandatory bounding rectangle: position (x,y) and size (width,height) on the canvas."
+            },
+            "isCollapsed": {
+              "type": "boolean",
+              "default": false,
+              "description": "When true the shape renders in collapsed form (e.g., a folded Stage)."
+            },
+            "isHorizontal": {
+              "type": "boolean",
+              "default": false,
+              "description": "When true a Stage shape renders with a horizontal tab orientation."
+            }
+          }
+        }
+      ]
+    },
+    "CMMNEdge": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A directed visual connector within a CMMNDiagram representing a dependency, association, or connector between two CMMN elements. Routing is defined by at least two waypoints. CMMNDI spec section 6.4.",
+          "additionalProperties": false,
+          "required": [
+            "cmmnElementRef",
+            "sourceCMMNElementRef",
+            "targetCMMNElementRef"
+          ],
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "cmmnElementRef": {
+              "type": "string",
+              "description": "Reference (by id) to the CMMN model connector element this edge visualises (e.g., a Sentry association)."
+            },
+            "sourceCMMNElementRef": {
+              "type": "string",
+              "description": "Reference (by id) to the CMMNShape at the tail of this edge."
+            },
+            "targetCMMNElementRef": {
+              "type": "string",
+              "description": "Reference (by id) to the CMMNShape at the head of this edge."
+            },
+            "waypoints": {
+              "type": "array",
+              "description": "Ordered sequence of (x,y) points defining the edge routing path. Minimum two points (start and end).",
+              "items": {
+                "$ref": "#/$defs/Point"
+              },
+              "minItems": 2
+            }
+          }
+        }
+      ]
+    },
+    "Bounds": {
+      "type": "object",
+      "description": "Axis-aligned bounding rectangle on the CMMNDI canvas. x and y are the top-left corner; width and height must be strictly positive. All values are in canvas units (typically pixels). CMMNDI spec section 6.5.",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "Horizontal offset of the top-left corner from the canvas origin."
+        },
+        "y": {
+          "type": "number",
+          "description": "Vertical offset of the top-left corner from the canvas origin."
+        },
+        "width": {
+          "type": "number",
+          "description": "Horizontal extent of the shape. Must be > 0.",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "description": "Vertical extent of the shape. Must be > 0.",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "Point": {
+      "type": "object",
+      "description": "A 2D canvas coordinate used as a waypoint in a CMMNEdge routing path. CMMNDI spec section 6.5.",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "Horizontal canvas coordinate."
+        },
+        "y": {
+          "type": "number",
+          "description": "Vertical canvas coordinate."
+        }
+      }
+    },
+    "ParameterMapping": {
+      "type": "object",
+      "description": "Maps a source expression to a target parameter on an invoked sub-process, sub-case, or decision. Binds data across invocation boundaries. CMMN 1.1 spec section 5.4.7.",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Optional unique identifier."
+        },
+        "sourceRef": {
+          "type": "string",
+          "description": "Reference (by id) to the CaseFileItem or Property providing the source value."
+        },
+        "targetRef": {
+          "type": "string",
+          "description": "Reference (by id) to the CaseFileItem or Property receiving the mapped value."
+        },
+        "transformation": {
+          "$ref": "#/$defs/Expression",
+          "description": "Optional expression transforming the source value before assignment."
+        }
+      }
+    },
+    "TableItem": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "An entry in a PlanningTable authorising a discretionary PlanItem. Specifies which item may be added and any applicability rule controlling when it is offered. CMMN 1.1 spec section 5.4.9.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "definitionRef": {
+              "type": "string",
+              "description": "Reference (by id) to the PlanItemDefinition this discretionary item authorises."
+            },
+            "applicabilityRuleRef": {
+              "type": "array",
+              "description": "References (by id) to ApplicabilityRules controlling when this item is offered.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "authorizedRoleRef": {
+              "type": "array",
+              "description": "References (by id) to CaseRoles authorised to add this discretionary item.",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PlanningTable": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A PlanningTable lists the discretionary PlanItems that an authorised planner may add to a Stage or HumanTask at runtime. Defined in CMMN 1.1 spec section 5.4.9.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "tableItems": {
+              "type": "array",
+              "description": "TableItem entries authorising specific discretionary plan items.",
+              "items": {
+                "$ref": "#/$defs/TableItem"
+              }
+            },
+            "nestedTables": {
+              "type": "array",
+              "description": "Nested PlanningTables scoped within this table (for hierarchical discretionary structures).",
+              "items": {
+                "$ref": "#/$defs/PlanningTable"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PlanFragment": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "Abstract base for Stage. Groups PlanItems and Sentries with shared structural container semantics. No additionalProperties enforcement \u2014 concrete subtypes impose strictness. CMMN 1.1 spec section 5.4.1.",
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "planItems": {
+              "type": "array",
+              "description": "PlanItems contained in this fragment.",
+              "items": {
+                "$ref": "#/$defs/PlanItem"
+              }
+            },
+            "sentries": {
+              "type": "array",
+              "description": "Sentries scoped to this fragment.",
+              "items": {
+                "$ref": "#/$defs/Sentry"
+              }
+            },
+            "planItemDefinitions": {
+              "type": "array",
+              "description": "PlanItemDefinitions declared within this fragment's scope.",
+              "items": {
+                "$ref": "#/$defs/PlanItemDefinition"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "HumanTask": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A Task performed by a human participant. Supports blocking/non-blocking execution, performer role assignment, and an optional PlanningTable for discretionary sub-items. CMMN 1.1 spec section 5.4.7.1.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "isBlocking": {
+              "type": "boolean",
+              "default": true,
+              "description": "When true, the task blocks the case worker until completed."
+            },
+            "defaultControl": {
+              "$ref": "#/$defs/PlanItemControl",
+              "description": "Default lifecycle control rules for PlanItems referencing this task."
+            },
+            "performerRef": {
+              "type": "string",
+              "description": "Reference (by id) to the CaseRole that performs this task."
+            },
+            "planningTable": {
+              "$ref": "#/$defs/PlanningTable",
+              "description": "Optional PlanningTable listing discretionary sub-items a planner may add within this task's scope."
+            },
+            "inputs": {
+              "type": "array",
+              "description": "Input parameter mappings passing data into this task.",
+              "items": {
+                "$ref": "#/$defs/ParameterMapping"
+              }
+            },
+            "outputs": {
+              "type": "array",
+              "description": "Output parameter mappings receiving data from this task upon completion.",
+              "items": {
+                "$ref": "#/$defs/ParameterMapping"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CaseTask": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A Task that invokes another Case as a sub-case. The called Case is identified by caseRef; data is exchanged via input/output ParameterMappings. CMMN 1.1 spec section 5.4.7.3.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "isBlocking": {
+              "type": "boolean",
+              "default": true,
+              "description": "When true, this task waits for the sub-case to complete before continuing."
+            },
+            "defaultControl": {
+              "$ref": "#/$defs/PlanItemControl"
+            },
+            "caseRef": {
+              "type": "string",
+              "description": "Reference (by id) to the Case definition invoked as a sub-case."
+            },
+            "caseBinding": {
+              "type": "string",
+              "description": "Controls how the sub-case instance is bound: create a new instance, reuse the latest, or reuse any.",
+              "enum": [
+                "latest",
+                "deployment",
+                "version"
+              ]
+            },
+            "caseVersion": {
+              "type": "string",
+              "description": "Specific version of the referenced Case to invoke (when caseBinding is 'version')."
+            },
+            "inputs": {
+              "type": "array",
+              "description": "ParameterMappings passing data into the sub-case at invocation.",
+              "items": {
+                "$ref": "#/$defs/ParameterMapping"
+              }
+            },
+            "outputs": {
+              "type": "array",
+              "description": "ParameterMappings receiving data from the sub-case upon completion.",
+              "items": {
+                "$ref": "#/$defs/ParameterMapping"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ProcessTask": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A Task that invokes an external BPMN Process. The Process is identified by processRef; data flows via input/output ParameterMappings. CMMN 1.1 spec section 5.4.7.4.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "isBlocking": {
+              "type": "boolean",
+              "default": true,
+              "description": "When true, waits for the process to complete before continuing."
+            },
+            "defaultControl": {
+              "$ref": "#/$defs/PlanItemControl"
+            },
+            "processRef": {
+              "type": "string",
+              "description": "Reference (by id) to the Process definition in the Definitions.processes array."
+            },
+            "processBinding": {
+              "type": "string",
+              "description": "Controls how the process instance is bound.",
+              "enum": [
+                "latest",
+                "deployment",
+                "version"
+              ]
+            },
+            "processVersion": {
+              "type": "string",
+              "description": "Specific version of the referenced Process to invoke."
+            },
+            "inputs": {
+              "type": "array",
+              "description": "ParameterMappings passing data into the process.",
+              "items": {
+                "$ref": "#/$defs/ParameterMapping"
+              }
+            },
+            "outputs": {
+              "type": "array",
+              "description": "ParameterMappings receiving data from the process.",
+              "items": {
+                "$ref": "#/$defs/ParameterMapping"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DecisionTask": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "A Task that invokes an external DMN Decision. The Decision is identified by decisionRef; results flow back via output ParameterMappings. CMMN 1.1 spec section 5.4.7.5.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "isBlocking": {
+              "type": "boolean",
+              "default": true,
+              "description": "When true, waits for the decision evaluation before continuing."
+            },
+            "defaultControl": {
+              "$ref": "#/$defs/PlanItemControl"
+            },
+            "decisionRef": {
+              "type": "string",
+              "description": "Reference (by id) to the Decision definition in the Definitions.decisions array."
+            },
+            "decisionBinding": {
+              "type": "string",
+              "description": "Controls how the decision instance is bound.",
+              "enum": [
+                "latest",
+                "deployment",
+                "version"
+              ]
+            },
+            "decisionVersion": {
+              "type": "string",
+              "description": "Specific version of the referenced Decision to invoke."
+            },
+            "inputs": {
+              "type": "array",
+              "description": "ParameterMappings passing data into the decision evaluation.",
+              "items": {
+                "$ref": "#/$defs/ParameterMapping"
+              }
+            },
+            "outputs": {
+              "type": "array",
+              "description": "ParameterMappings receiving the decision result.",
+              "items": {
+                "$ref": "#/$defs/ParameterMapping"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "TimerEventListener": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "An EventListener that fires when a timer expression elapses. The timer may be absolute (a specific date/time) or relative (a duration). CMMN 1.1 spec section 5.4.2.1.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "defaultControl": {
+              "$ref": "#/$defs/PlanItemControl"
+            },
+            "timerExpression": {
+              "$ref": "#/$defs/Expression",
+              "description": "Expression evaluating to an ISO 8601 duration (e.g. PT1H) or date-time at which this listener fires."
+            }
+          }
+        }
+      ]
+    },
+    "UserEventListener": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "An EventListener that fires when a human participant explicitly raises the event. The authorised roles that may raise the event are listed in authorizedRoleRef. CMMN 1.1 spec section 5.4.2.2.",
+          "additionalProperties": false,
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "defaultControl": {
+              "$ref": "#/$defs/PlanItemControl"
+            },
+            "authorizedRoleRef": {
+              "type": "array",
+              "description": "References (by id) to CaseRoles authorised to raise this user event.",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "OnPart": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CMMNElement"
+        },
+        {
+          "type": "object",
+          "description": "Abstract base for all OnPart types. An OnPart represents the event half of a Sentry: it fires when a referenced source element undergoes a specified state transition. Concrete subtypes are PlanItemOnPart and CaseFileItemOnPart. CMMN 1.1 spec section 5.4.6.",
+          "properties": {
+            "id": true,
+            "name": true,
+            "documentation": true,
+            "extensionElements": true,
+            "sourceRef": {
+              "type": "string",
+              "description": "Reference (by id) to the element whose transition triggers this OnPart."
+            }
+          },
+          "required": [
+            "sourceRef"
+          ]
+        }
+      ]
+    },
+    "EntryCriterion": {
+      "type": "object",
+      "description": "A named reference to a Sentry used as an entry criterion on a PlanItem. When the referenced Sentry fires, the PlanItem transitions to ENABLED (or ACTIVE for auto-start). A PlanItem with no EntryCriteria becomes available immediately upon parent Stage activation. CMMN 1.1 spec section 5.4.6.",
+      "additionalProperties": false,
+      "required": [
+        "sentryRef"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Optional unique identifier for this criterion."
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional label for this criterion."
+        },
+        "sentryRef": {
+          "type": "string",
+          "description": "Reference (by id) to the Sentry that acts as the entry condition."
+        }
+      }
+    },
+    "ExitCriterion": {
+      "type": "object",
+      "description": "A named reference to a Sentry used as an exit criterion on a PlanItem or CasePlanModel. When the referenced Sentry fires, the element transitions to TERMINATED regardless of its current state. Exit criteria model exceptional or forced termination. CMMN 1.1 spec section 5.4.6.",
+      "additionalProperties": false,
+      "required": [
+        "sentryRef"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Optional unique identifier for this criterion."
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional label for this criterion."
+        },
+        "sentryRef": {
+          "type": "string",
+          "description": "Reference (by id) to the Sentry that acts as the exit condition."
+        }
+      }
+    }
+  }
+}

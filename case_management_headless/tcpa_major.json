@@ -1,0 +1,43 @@
+{
+  "name": "Benefit Claim Process",
+  "planItems": [
+    {
+      "id": "task_initial_review",
+      "name": "Initial Review",
+      "elementType": "TASK"
+    },
+    {
+      "id": "task_eligibility_check",
+      "name": "Eligibility Check",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_1",
+          "ifPart": {
+            "sourceElementId": "task_initial_review",
+            "standardEvent": "COMPLETED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "task_decision_letter",
+      "name": "Send Decision Letter",
+      "elementType": "TASK",
+      "entryCriteria": [
+        {
+          "entryId": "entry_2",
+          "ifPart": {
+            "sourceElementId": "task_eligibility_check",
+            "standardEvent": "COMPLETED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "milestone_closed",
+      "name": "Case Closed",
+      "elementType": "MILESTONE"
+    }
+  ]
+}

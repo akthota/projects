@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CMMN 1.1 Workflow Modeler</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; background: #0d1117; color: #c9d1d9; height: 100vh; display: flex; flex-direction: column; overflow: hidden; user-select: none; }
+
+/* ── Toolbar ─────────────────────────────────────────────────────── */
+#toolbar { display: flex; align-items: center; gap: 6px; padding: 7px 12px; background: #161b22; border-bottom: 1px solid #30363d; flex-shrink: 0; }
+#toolbar h1 { font-size: 13px; font-weight: 700; color: #58a6ff; margin-right: 10px; white-space: nowrap; }
+.tb-btn { padding: 4px 10px; background: #21262d; border: 1px solid #30363d; color: #c9d1d9; border-radius: 5px; cursor: pointer; font-size: 11px; white-space: nowrap; }
+.tb-btn:hover { background: #30363d; }
+.tb-btn.active { background: #1f6feb; border-color: #388bfd; color: #fff; }
+.tb-sep { width: 1px; height: 20px; background: #30363d; margin: 0 3px; }
+.tb-group { display: flex; gap: 4px; align-items: center; }
+
+/* ── Main layout ─────────────────────────────────────────────────── */
+#main { display: flex; flex: 1; overflow: hidden; }
+
+/* ── Palette ─────────────────────────────────────────────────────── */
+#palette { width: 150px; background: #161b22; border-right: 1px solid #30363d; overflow-y: auto; padding: 8px 6px; flex-shrink: 0; }
+#palette h3 { font-size: 9px; text-transform: uppercase; color: #8b949e; letter-spacing: 1px; margin: 10px 0 4px 4px; }
+#palette h3:first-child { margin-top: 2px; }
+.pal-item { display: flex; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 5px; cursor: pointer; border: 1px solid transparent; margin-bottom: 1px; }
+.pal-item:hover { background: #21262d; border-color: #30363d; }
+.pal-icon { width: 22px; height: 22px; flex-shrink: 0; }
+.pal-label { font-size: 11px; color: #c9d1d9; line-height: 1.2; }
+
+/* ── Canvas ──────────────────────────────────────────────────────── */
+#canvas-wrap { flex: 1; position: relative; overflow: hidden; background: #0d1117; cursor: default; }
+#canvas { width: 100%; height: 100%; display: block; }
+
+/* ── Properties ──────────────────────────────────────────────────── */
+#props { width: 210px; background: #161b22; border-left: 1px solid #30363d; overflow-y: auto; flex-shrink: 0; }
+#props-head { padding: 9px 12px; border-bottom: 1px solid #30363d; font-size: 11px; font-weight: 600; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; }
+#props-body { padding: 10px; }
+.pg { margin-bottom: 10px; }
+.pl { font-size: 10px; color: #8b949e; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+.pi { width: 100%; padding: 5px 7px; background: #0d1117; border: 1px solid #30363d; color: #c9d1d9; border-radius: 4px; font-size: 11px; font-family: inherit; }
+.pi:focus { outline: none; border-color: #388bfd; }
+.pi:read-only { opacity: 0.5; cursor: default; }
+.ps { width: 100%; padding: 5px 7px; background: #0d1117; border: 1px solid #30363d; color: #c9d1d9; border-radius: 4px; font-size: 11px; }
+.pc { display: flex; align-items: center; gap: 6px; font-size: 11px; cursor: pointer; }
+.pc input { accent-color: #388bfd; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.pdiv { border-top: 1px solid #21262d; margin: 10px 0; }
+.hint { font-size: 11px; color: #8b949e; line-height: 1.5; }
+
+/* ── Status bar ──────────────────────────────────────────────────── */
+#statusbar { padding: 3px 12px; background: #161b22; border-top: 1px solid #30363d; font-size: 10px; color: #8b949e; flex-shrink: 0; }
+
+/* ── SVG element styles ──────────────────────────────────────────── */
+.el { cursor: pointer; }
+.el-label { font-family: -apple-system, sans-serif; font-size: 11px; pointer-events: none; dominant-baseline: middle; text-anchor: middle; }
+.el-sub { font-family: -apple-system, sans-serif; font-size: 9px; pointer-events: none; dominant-baseline: middle; text-anchor: middle; }
+.edge { fill: none; stroke-width: 1.5; cursor: pointer; }
+.entry-edge  { stroke: #3fb950; stroke-dasharray: 6 3; }
+.exit-edge   { stroke: #f85149; stroke-dasharray: 6 3; }
+.onpart-edge { stroke: #8b949e; }
+.conn-preview { fill: none; stroke: #58a6ff; stroke-width: 1.5; stroke-dasharray: 4 3; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <h1>⬡ CMMN 1.1 Modeler</h1>
+  <div class="tb-group">
+    <button class="tb-btn active" id="btn-sel"     onclick="setMode('select')">↖ Select</button>
+    <button class="tb-btn"        id="btn-onpart" onclick="setMode('onpart')">◆ OnPart (Task→Sentry)</button>
+    <button class="tb-btn"        id="btn-entry"  onclick="setMode('entry')">⟶ Entry Criterion</button>
+    <button class="tb-btn"        id="btn-exit"   onclick="setMode('exit')">⊗ Exit Criterion</button>
+  </div>
+  <div class="tb-sep"></div>
+  <div class="tb-group">
+    <button class="tb-btn" onclick="deleteSelected()">🗑 Delete</button>
+    <button class="tb-btn" onclick="zoomIn()">＋</button>
+    <button class="tb-btn" onclick="zoomOut()">－</button>
+    <button class="tb-btn" onclick="fitAll()">⊡ Fit</button>
+  </div>
+  <div class="tb-sep"></div>
+  <div class="tb-group">
+    <button class="tb-btn" onclick="newModel()">New</button>
+    <button class="tb-btn" onclick="importJSON()">Import JSON</button>
+    <button class="tb-btn" onclick="exportJSON()">Export JSON</button>
+  </div>
+</div>
+
+<div id="main">
+  <!-- ── Palette ── -->
+  <div id="palette">
+    <h3>Containers</h3>
+    <div class="pal-item" onclick="addNode('casePlanModel')">
+      <svg class="pal-icon" viewBox="0 0 22 22"><rect x="1" y="1" width="20" height="20" rx="2" fill="#0d2b45" stroke="#388bfd" stroke-width="1.5"/><rect x="3" y="3" width="16" height="16" rx="1" fill="none" stroke="#388bfd" stroke-width="0.7" opacity=".5"/></svg>
+      <span class="pal-label">Case Plan</span>
+    </div>
+    <div class="pal-item" onclick="addNode('stage')">
+      <svg class="pal-icon" viewBox="0 0 22 22"><rect x="1" y="1" width="20" height="20" rx="2" fill="#0d2b1a" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="5 2"/></svg>
+      <span class="pal-label">Stage</span>
+    </div>
+
+    <h3>Tasks</h3>
+    <div class="pal-item" onclick="addNode('humanTask')">
+      <svg class="pal-icon" viewBox="0 0 22 16"><rect x="1" y="1" width="20" height="14" rx="5" fill="#2d2a00" stroke="#e3b341" stroke-width="1.5"/><text x="11" y="9" font-size="8" text-anchor="middle" fill="#e3b341" font-weight="bold">H</text></svg>
+      <span class="pal-label">Human Task</span>
+    </div>
+    <div class="pal-item" onclick="addNode('caseTask')">
+      <svg class="pal-icon" viewBox="0 0 22 16"><rect x="1" y="1" width="20" height="14" rx="5" fill="#2a1f3d" stroke="#a371f7" stroke-width="1.5"/><text x="11" y="9" font-size="8" text-anchor="middle" fill="#a371f7" font-weight="bold">C</text></svg>
+      <span class="pal-label">Case Task</span>
+    </div>
+    <div class="pal-item" onclick="addNode('processTask')">
+      <svg class="pal-icon" viewBox="0 0 22 16"><rect x="1" y="1" width="20" height="14" rx="5" fill="#0d2035" stroke="#58a6ff" stroke-width="1.5"/><text x="11" y="9" font-size="8" text-anchor="middle" fill="#58a6ff" font-weight="bold">P</text></svg>
+      <span class="pal-label">Process Task</span>
+    </div>
+    <div class="pal-item" onclick="addNode('decisionTask')">
+      <svg class="pal-icon" viewBox="0 0 22 16"><rect x="1" y="1" width="20" height="14" rx="5" fill="#3d0d15" stroke="#f85149" stroke-width="1.5"/><text x="11" y="9" font-size="8" text-anchor="middle" fill="#f85149" font-weight="bold">D</text></svg>
+      <span class="pal-label">Decision Task</span>
+    </div>
+
+    <h3>Milestones</h3>
+    <div class="pal-item" onclick="addNode('milestone')">
+      <svg class="pal-icon" viewBox="0 0 22 22"><polygon points="11,1 21,11 11,21 1,11" fill="#0d3020" stroke="#3fb950" stroke-width="1.5"/></svg>
+      <span class="pal-label">Milestone</span>
+    </div>
+
+    <h3>Sentries</h3>
+    <div class="pal-item" onclick="addNode('sentry')">
+      <svg class="pal-icon" viewBox="0 0 22 22"><polygon points="11,1 21,11 11,21 1,11" fill="#3d1010" stroke="#f85149" stroke-width="1.5"/></svg>
+      <span class="pal-label">Sentry</span>
+    </div>
+
+    <h3>Events</h3>
+    <div class="pal-item" onclick="addNode('timerEvent')">
+      <svg class="pal-icon" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#2d2800" stroke="#e3b341" stroke-width="1.5"/><line x1="11" y1="4" x2="11" y2="11" stroke="#e3b341" stroke-width="1.5"/><line x1="11" y1="11" x2="16" y2="11" stroke="#e3b341" stroke-width="1.5"/></svg>
+      <span class="pal-label">Timer Event</span>
+    </div>
+    <div class="pal-item" onclick="addNode('userEvent')">
+      <svg class="pal-icon" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="#1e1530" stroke="#a371f7" stroke-width="1.5"/><circle cx="11" cy="8" r="3" fill="#a371f7"/><path d="M5 18 Q11 13 17 18" fill="#a371f7"/></svg>
+      <span class="pal-label">User Event</span>
+    </div>
+  </div>
+
+  <!-- ── Canvas ── -->
+  <div id="canvas-wrap">
+    <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#161b22" stroke-width="0.8"/>
+        </pattern>
+        <!-- Arrow markers -->
+        <marker id="arr-entry" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0 8 3 0 6" fill="#3fb950"/>
+        </marker>
+        <marker id="arr-exit" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0 8 3 0 6" fill="#f85149"/>
+        </marker>
+        <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0 8 3 0 6" fill="#58a6ff"/>
+        </marker>
+        <marker id="arr-onpart" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0 8 3 0 6" fill="#8b949e"/>
+        </marker>
+        <!-- Selection glow filter -->
+        <filter id="sel-glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect id="canvas-bg" width="100%" height="100%" fill="url(#grid)"/>
+      <g id="vp">
+        <g id="layer-containers"></g>
+        <g id="layer-edges"></g>
+        <g id="layer-nodes"></g>
+      </g>
+      <!-- Connection preview line -->
+      <line id="conn-preview" class="conn-preview" x1="0" y1="0" x2="0" y2="0" style="display:none" marker-end="url(#arr-blue)"/>
+    </svg>
+  </div>
+
+  <!-- ── Properties ── -->
+  <div id="props">
+    <div id="props-head">Properties</div>
+    <div id="props-body">
+      <p class="hint">Select an element to view and edit its properties.</p>
+    </div>
+  </div>
+</div>
+
+<div id="statusbar" id="sb">Select tool active · Click palette items to add elements to the canvas</div>
+
+<script>
+'use strict';
+/* ═══════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════ */
+const S = {
+  nodes: [],
+  edges: [],
+  sel:   null,     // selected id
+  mode:  'select', // select | entry | exit
+  connSrc: null,   // source id when drawing a connection
+  zoom:  1,
+  pan:   { x: 40, y: 40 },
+  _nid:  1,
+};
+
+/* ═══════════════════════════════════════════════════════════
+   ELEMENT DEFINITIONS
+═══════════════════════════════════════════════════════════ */
+const DEFS = {
+  casePlanModel: { label: 'Case Plan Model', w: 520, h: 340, shape: 'cpm',     fill: '#0d2b45', stroke: '#388bfd', textFill: '#79c0ff' },
+  stage:         { label: 'Stage',           w: 200, h: 150, shape: 'stage',   fill: '#0d2b1a', stroke: '#3fb950', textFill: '#7ee787' },
+  humanTask:     { label: 'Human Task',      w: 130, h: 55,  shape: 'task',    fill: '#2d2a00', stroke: '#e3b341', textFill: '#e3b341', badge: 'H' },
+  caseTask:      { label: 'Case Task',       w: 130, h: 55,  shape: 'task',    fill: '#2a1f3d', stroke: '#a371f7', textFill: '#a371f7', badge: 'C' },
+  processTask:   { label: 'Process Task',    w: 130, h: 55,  shape: 'task',    fill: '#0d2035', stroke: '#58a6ff', textFill: '#58a6ff', badge: 'P' },
+  decisionTask:  { label: 'Decision Task',   w: 130, h: 55,  shape: 'task',    fill: '#3d0d15', stroke: '#f85149', textFill: '#f85149', badge: 'D' },
+  milestone:     { label: 'Milestone',       w: 80,  h: 80,  shape: 'diamond', fill: '#0d3020', stroke: '#3fb950', textFill: '#7ee787' },
+  sentry:        { label: 'Sentry',          w: 44,  h: 44,  shape: 'diamond', fill: '#3d1010', stroke: '#f85149', textFill: '#ffa198' },
+  timerEvent:    { label: 'Timer',           w: 54,  h: 54,  shape: 'circle',  fill: '#2d2800', stroke: '#e3b341', textFill: '#e3b341' },
+  userEvent:     { label: 'User Event',      w: 54,  h: 54,  shape: 'circle',  fill: '#1e1530', stroke: '#a371f7', textFill: '#d2a8ff' },
+};
+
+/* ═══════════════════════════════════════════════════════════
+   ID helpers
+═══════════════════════════════════════════════════════════ */
+function uid(prefix) { return prefix + '_' + (S._nid++); }
+
+/* ═══════════════════════════════════════════════════════════
+   COORDINATE HELPERS
+═══════════════════════════════════════════════════════════ */
+const svg = document.getElementById('canvas');
+
+function toSVG(clientX, clientY) {
+  const pt = svg.createSVGPoint();
+  pt.x = clientX; pt.y = clientY;
+  const m = svg.getScreenCTM().inverse();
+  const sp = pt.matrixTransform(m);
+  return { x: (sp.x - S.pan.x) / S.zoom, y: (sp.y - S.pan.y) / S.zoom };
+}
+
+function toScreen(x, y) {
+  const pt = svg.createSVGPoint();
+  pt.x = x * S.zoom + S.pan.x;
+  pt.y = y * S.zoom + S.pan.y;
+  const m = svg.getScreenCTM();
+  return pt.matrixTransform(m);
+}
+
+function nodeCenter(n) { return { x: n.x + n.w / 2, y: n.y + n.h / 2 }; }
+
+/* ═══════════════════════════════════════════════════════════
+   VIEWPORT
+═══════════════════════════════════════════════════════════ */
+function applyVP() {
+  document.getElementById('vp').setAttribute('transform', `translate(${S.pan.x},${S.pan.y}) scale(${S.zoom})`);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER – NODES
+═══════════════════════════════════════════════════════════ */
+function renderNodes() {
+  const containerLayer = document.getElementById('layer-containers');
+  const nodeLayer      = document.getElementById('layer-nodes');
+  containerLayer.innerHTML = '';
+  nodeLayer.innerHTML = '';
+
+  const CONTAINERS = ['casePlanModel', 'stage'];
+
+  for (const n of S.nodes) {
+    const d = DEFS[n.type];
+    const layer = CONTAINERS.includes(n.type) ? containerLayer : nodeLayer;
+    const g = svgEl('g', { class: 'el', 'data-id': n.id, transform: `translate(${n.x},${n.y})` });
+
+    // Selection highlight ring, or connection-source highlight
+    const sel = n.id === S.sel;
+    const isSrc = n.id === S.connSrc;
+
+    if (d.shape === 'cpm') {
+      // Case Plan Model – double border rectangle
+      if (sel)   g.appendChild(svgEl('rect', { x: -3, y: -3, width: n.w + 6, height: n.h + 6, rx: 4, fill: 'none', stroke: '#58a6ff', 'stroke-width': 2, opacity: 0.6 }));
+      if (isSrc) g.appendChild(svgEl('rect', { x: -5, y: -5, width: n.w + 10, height: n.h + 10, rx: 5, fill: 'none', stroke: '#ffa657', 'stroke-width': 2.5, 'stroke-dasharray': '6 3' }));
+      g.appendChild(svgEl('rect', { width: n.w, height: n.h, rx: 2, fill: d.fill, stroke: d.stroke, 'stroke-width': 2 }));
+      g.appendChild(svgEl('rect', { x: 5, y: 5, width: n.w - 10, height: n.h - 10, rx: 1, fill: 'none', stroke: d.stroke, 'stroke-width': 0.7, opacity: 0.4 }));
+      // Folded corner
+      g.appendChild(svgEl('path', { d: `M ${n.w - 18} 0 L ${n.w} 0 L ${n.w} 18`, fill: 'none', stroke: d.stroke, 'stroke-width': 1.5 }));
+      // Header label
+      g.appendChild(labelText(n.w / 2, 18, n.name || d.label, d.textFill, 12, '600'));
+      // Sub label
+      g.appendChild(labelText(n.w / 2, 30, 'Case Plan Model', '#8b949e', 9));
+
+    } else if (d.shape === 'stage') {
+      if (sel)   g.appendChild(svgEl('rect', { x: -3, y: -3, width: n.w + 6, height: n.h + 6, rx: 4, fill: 'none', stroke: '#58a6ff', 'stroke-width': 2, opacity: 0.6 }));
+      if (isSrc) g.appendChild(svgEl('rect', { x: -5, y: -5, width: n.w + 10, height: n.h + 10, rx: 5, fill: 'none', stroke: '#ffa657', 'stroke-width': 2.5, 'stroke-dasharray': '6 3' }));
+      g.appendChild(svgEl('rect', { width: n.w, height: n.h, rx: 2, fill: d.fill, stroke: d.stroke, 'stroke-width': 1.5, 'stroke-dasharray': '7 3' }));
+      g.appendChild(labelText(n.w / 2, n.h / 2 - 6, n.name || d.label, d.textFill, 11));
+      g.appendChild(labelText(n.w / 2, n.h / 2 + 8, 'Stage', '#8b949e', 9));
+
+    } else if (d.shape === 'task') {
+      if (sel)   g.appendChild(svgEl('rect', { x: -3, y: -3, width: n.w + 6, height: n.h + 6, rx: 8, fill: 'none', stroke: '#58a6ff', 'stroke-width': 2, opacity: 0.6 }));
+      if (isSrc) g.appendChild(svgEl('rect', { x: -5, y: -5, width: n.w + 10, height: n.h + 10, rx: 9, fill: 'none', stroke: '#ffa657', 'stroke-width': 2.5, 'stroke-dasharray': '6 3' }));
+      g.appendChild(svgEl('rect', { width: n.w, height: n.h, rx: 6, fill: d.fill, stroke: d.stroke, 'stroke-width': 1.5 }));
+      // Badge
+      const badge = svgEl('rect', { x: 4, y: 4, width: 14, height: 12, rx: 2, fill: d.stroke, opacity: 0.25 });
+      g.appendChild(badge);
+      const btext = svgEl('text', { x: 11, y: 13, 'text-anchor': 'middle', 'font-size': 8, fill: d.stroke, 'font-weight': 'bold' });
+      btext.textContent = d.badge;
+      g.appendChild(btext);
+      // Label (multi-line)
+      const lname = n.name || d.label;
+      const lines = wrapText(lname, 16);
+      const ly0 = n.h / 2 - (lines.length - 1) * 7;
+      lines.forEach((line, i) => g.appendChild(labelText(n.w / 2, ly0 + i * 14, line, d.textFill, 11)));
+
+    } else if (d.shape === 'diamond') {
+      const hw = n.w / 2, hh = n.h / 2;
+      const pts = `${hw},0 ${n.w},${hh} ${hw},${n.h} 0,${hh}`;
+      if (sel)   g.appendChild(svgEl('polygon', { points: `${hw},${-4} ${n.w+4},${hh} ${hw},${n.h+4} ${-4},${hh}`, fill: 'none', stroke: '#58a6ff', 'stroke-width': 2, opacity: 0.6 }));
+      if (isSrc) g.appendChild(svgEl('polygon', { points: `${hw},${-7} ${n.w+7},${hh} ${hw},${n.h+7} ${-7},${hh}`, fill: 'none', stroke: '#ffa657', 'stroke-width': 2.5, 'stroke-dasharray': '6 3' }));
+      g.appendChild(svgEl('polygon', { points: pts, fill: d.fill, stroke: d.stroke, 'stroke-width': 1.5 }));
+      if (n.type === 'milestone') {
+        g.appendChild(labelText(hw, hh - 4, n.name || 'Milestone', d.textFill, 9));
+        g.appendChild(labelText(hw, hh + 8, 'Milestone', '#8b949e', 8));
+      } else {
+        g.appendChild(labelText(hw, hh, n.name || 'Sentry', d.textFill, 9));
+      }
+
+    } else if (d.shape === 'circle') {
+      const cx = n.w / 2, cy = n.h / 2, r = n.w / 2 - 1;
+      if (sel)   g.appendChild(svgEl('circle', { cx, cy, r: r + 4, fill: 'none', stroke: '#58a6ff', 'stroke-width': 2, opacity: 0.6 }));
+      if (isSrc) g.appendChild(svgEl('circle', { cx, cy, r: r + 7, fill: 'none', stroke: '#ffa657', 'stroke-width': 2.5, 'stroke-dasharray': '6 3' }));
+      g.appendChild(svgEl('circle', { cx, cy, r, fill: d.fill, stroke: d.stroke, 'stroke-width': 1.5 }));
+      // Icons
+      if (n.type === 'timerEvent') {
+        g.appendChild(svgEl('line', { x1: cx, y1: cy - r * 0.55, x2: cx, y2: cy, stroke: d.stroke, 'stroke-width': 1.5 }));
+        g.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + r * 0.4, y2: cy, stroke: d.stroke, 'stroke-width': 1.5 }));
+      } else {
+        const hd = svgEl('circle', { cx, cy: cy - 7, r: 4, fill: d.stroke });
+        const bd = svgEl('path', { d: `M ${cx - 7} ${cy + 10} Q ${cx} ${cy + 2} ${cx + 7} ${cy + 10}`, fill: d.stroke });
+        g.appendChild(hd); g.appendChild(bd);
+      }
+      // Label below circle
+      g.appendChild(labelText(cx, n.h + 11, n.name || d.label, d.textFill, 9));
+    }
+
+    // Event handlers
+    g.addEventListener('mousedown', onNodeMD);
+    g.addEventListener('click', onNodeClick);
+    layer.appendChild(g);
+  }
+}
+
+function svgEl(tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function labelText(x, y, text, fill, size, weight) {
+  const t = svgEl('text', { x, y, fill: fill || '#c9d1d9', 'font-size': size || 11 });
+  if (weight) t.setAttribute('font-weight', weight);
+  t.setAttribute('text-anchor', 'middle');
+  t.setAttribute('dominant-baseline', 'middle');
+  t.textContent = text;
+  return t;
+}
+
+function wrapText(text, charPerLine) {
+  const words = text.split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    if ((cur + w).length > charPerLine && cur) { lines.push(cur.trim()); cur = w + ' '; }
+    else cur += w + ' ';
+  }
+  if (cur.trim()) lines.push(cur.trim());
+  return lines.length ? lines : [text];
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER – EDGES
+═══════════════════════════════════════════════════════════ */
+function renderEdges() {
+  const layer = document.getElementById('layer-edges');
+  layer.innerHTML = '';
+  for (const e of S.edges) {
+    const src = S.nodes.find(n => n.id === e.src);
+    const tgt = S.nodes.find(n => n.id === e.tgt);
+    if (!src || !tgt) continue;
+    const sc = nodeCenter(src), tc = nodeCenter(tgt);
+    const dx = tc.x - sc.x, dy = tc.y - sc.y;
+    const cx1 = sc.x + dx * 0.4, cy1 = sc.y;
+    const cx2 = sc.x + dx * 0.6, cy2 = tc.y;
+    const path = svgEl('path', {
+      d: `M ${sc.x} ${sc.y} C ${cx1} ${cy1} ${cx2} ${cy2} ${tc.x} ${tc.y}`,
+      class: `edge ${e.type}-edge`,
+      'marker-end': `url(#arr-${e.type})`,
+      'data-id': e.id,
+      opacity: e.id === S.sel ? 1 : 0.8,
+    });
+    if (e.id === S.sel) path.setAttribute('stroke', '#58a6ff');
+    path.addEventListener('click', ev => { ev.stopPropagation(); S.sel = e.id; render(); showProps(); });
+    layer.appendChild(path);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER – FULL
+═══════════════════════════════════════════════════════════ */
+function render() {
+  renderEdges();
+  renderNodes();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INTERACTION – MODE
+═══════════════════════════════════════════════════════════ */
+function setMode(m) {
+  S.mode = m;
+  S.connSrc = null;
+  hidePreview();
+  document.querySelectorAll('.tb-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById({ select: 'btn-sel', onpart: 'btn-onpart', entry: 'btn-entry', exit: 'btn-exit' }[m]).classList.add('active');
+  const msgs = {
+    select:  'Select tool · Drag elements to move · Scroll to zoom',
+    onpart:  'OnPart mode · Click source Task/Milestone first, then click target Sentry  (standardEvent = complete)',
+    entry:   'Entry Criterion mode · Click source Sentry, then click target Plan Item',
+    exit:    'Exit Criterion mode · Click source Sentry, then click target Plan Item or CasePlanModel',
+  };
+  status(msgs[m]);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INTERACTION – NODE EVENTS
+═══════════════════════════════════════════════════════════ */
+let _drag = null, _pan = null;
+
+function onNodeMD(e) {
+  e.stopPropagation();
+  const id = e.currentTarget.getAttribute('data-id');
+
+  // Handle connection drawing on mousedown (not click) — click is suppressed
+  // by browsers if the mouse moves even 1–2 px, making it unreliable in SVG.
+  if (S.mode === 'onpart') {
+    const PLAN_TYPES = ['humanTask','caseTask','processTask','decisionTask','milestone','stage','timerEvent','userEvent'];
+    const node = S.nodes.find(n => n.id === id);
+    if (!S.connSrc) {
+      // First click must be a plan item (not a sentry or container)
+      if (!node || !PLAN_TYPES.includes(node.type)) {
+        status('OnPart: click a Task or Milestone as the source first'); return;
+      }
+      S.connSrc = id;
+      render();
+      status(`Step 1 ✓  Source "${node.name}" — now click the target Sentry`);
+    } else if (S.connSrc !== id) {
+      // Second click must be a sentry
+      if (!node || node.type !== 'sentry') {
+        status('OnPart: target must be a Sentry — click a red diamond'); return;
+      }
+      const srcName = S.nodes.find(n => n.id === S.connSrc)?.name || S.connSrc;
+      const edge = { id: uid('edge'), type: 'onpart', src: S.connSrc, tgt: id, standardEvent: 'complete' };
+      S.edges.push(edge);
+      S.connSrc = null;
+      render();
+      status(`✓ OnPart created: "${srcName}" complete → "${node.name}"`);
+    } else {
+      S.connSrc = null; render();
+      status('OnPart source deselected. Click a Task/Milestone to start again.');
+    }
+    return;
+  }
+
+  if (S.mode === 'entry' || S.mode === 'exit') {
+    if (!S.connSrc) {
+      S.connSrc = id;
+      const name = S.nodes.find(n => n.id === id)?.name || id;
+      render(); // re-render to show source highlight
+      status(`Step 1 done ✓  Source "${name}" selected — now click the target element`);
+    } else if (S.connSrc !== id) {
+      const srcName = S.nodes.find(n => n.id === S.connSrc)?.name || S.connSrc;
+      const tgtName = S.nodes.find(n => n.id === id)?.name || id;
+      const edge = { id: uid('edge'), type: S.mode, src: S.connSrc, tgt: id };
+      S.edges.push(edge);
+      S.connSrc = null;
+      hidePreview();
+      render();
+      status(`✓ ${S.mode === 'entry' ? 'Entry' : 'Exit'} criterion created: "${srcName}" → "${tgtName}"`);
+    }
+    // clicking the source again cancels the selection
+    else {
+      S.connSrc = null;
+      hidePreview();
+      render();
+      status(`Source deselected. Click a Sentry to start again.`);
+    }
+    return;
+  }
+
+  if (S.mode !== 'select') return;
+  const n = S.nodes.find(n => n.id === id);
+  if (!n) return;
+  const pt = toSVG(e.clientX, e.clientY);
+  _drag = { id, ox: n.x, oy: n.y, sx: pt.x, sy: pt.y };
+  S.sel = id;
+  render();
+  showProps();
+}
+
+function onNodeClick(e) {
+  e.stopPropagation();
+  // Connection logic handled in mousedown above; click only used for select mode.
+  if (S.mode !== 'select') return;
+  const id = e.currentTarget.getAttribute('data-id');
+  S.sel = id;
+  render();
+  showProps();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INTERACTION – CANVAS EVENTS
+═══════════════════════════════════════════════════════════ */
+const canvasBg = document.getElementById('canvas-bg');
+const canvasWrap = document.getElementById('canvas-wrap');
+
+svg.addEventListener('mousemove', e => {
+  if (_drag) {
+    const pt = toSVG(e.clientX, e.clientY);
+    const n = S.nodes.find(n => n.id === _drag.id);
+    if (n) {
+      n.x = Math.round((_drag.ox + pt.x - _drag.sx) / 10) * 10;
+      n.y = Math.round((_drag.oy + pt.y - _drag.sy) / 10) * 10;
+      render();
+    }
+  } else if (_pan) {
+    const pt = rawSVGPt(e);
+    S.pan.x = _pan.opx + (pt.x - _pan.sx);
+    S.pan.y = _pan.opy + (pt.y - _pan.sy);
+    applyVP();
+  }
+});
+
+svg.addEventListener('mouseup', () => { _drag = null; _pan = null; });
+
+svg.addEventListener('mousedown', e => {
+  if (e.target === canvasBg || e.target.id === 'canvas') {
+    if (S.mode === 'select') {
+      const pt = rawSVGPt(e);
+      _pan = { sx: pt.x, sy: pt.y, opx: S.pan.x, opy: S.pan.y };
+    }
+    S.sel = null;
+    S.connSrc = null;
+    hidePreview();
+    render();
+    showProps();
+  }
+});
+
+svg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.12 : 0.89;
+  S.zoom = Math.min(4, Math.max(0.15, S.zoom * factor));
+  applyVP();
+}, { passive: false });
+
+function rawSVGPt(e) {
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+function hidePreview() {
+  document.getElementById('conn-preview').style.display = 'none';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ELEMENT MANAGEMENT
+═══════════════════════════════════════════════════════════ */
+function addNode(type) {
+  const d = DEFS[type];
+  const wrap = canvasWrap.getBoundingClientRect();
+  const cx = (wrap.width / 2 - S.pan.x) / S.zoom;
+  const cy = (wrap.height / 2 - S.pan.y) / S.zoom;
+  const jitter = () => (Math.random() - 0.5) * 80;
+  const n = {
+    id:   uid(type),
+    type, name: d.label,
+    x: Math.round((cx - d.w / 2 + jitter()) / 10) * 10,
+    y: Math.round((cy - d.h / 2 + jitter()) / 10) * 10,
+    w: d.w, h: d.h,
+    props: {},
+  };
+  S.nodes.push(n);
+  S.sel = n.id;
+  render();
+  showProps();
+  status(`Added ${d.label}`);
+}
+
+function deleteSelected() {
+  if (!S.sel) return;
+  const ni = S.nodes.findIndex(n => n.id === S.sel);
+  if (ni >= 0) {
+    S.nodes.splice(ni, 1);
+    S.edges = S.edges.filter(e => e.src !== S.sel && e.tgt !== S.sel);
+  }
+  const ei = S.edges.findIndex(e => e.id === S.sel);
+  if (ei >= 0) S.edges.splice(ei, 1);
+  S.sel = null;
+  render();
+  showProps();
+  status('Deleted');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ZOOM / FIT
+═══════════════════════════════════════════════════════════ */
+function zoomIn()  { S.zoom = Math.min(4, S.zoom * 1.2); applyVP(); }
+function zoomOut() { S.zoom = Math.max(0.15, S.zoom / 1.2); applyVP(); }
+
+function fitAll() {
+  if (!S.nodes.length) return;
+  const pad = 50;
+  const minX = Math.min(...S.nodes.map(n => n.x)) - pad;
+  const minY = Math.min(...S.nodes.map(n => n.y)) - pad;
+  const maxX = Math.max(...S.nodes.map(n => n.x + n.w)) + pad;
+  const maxY = Math.max(...S.nodes.map(n => n.y + n.h)) + pad;
+  const rect = canvasWrap.getBoundingClientRect();
+  S.zoom = Math.min(rect.width / (maxX - minX), rect.height / (maxY - minY), 2);
+  S.pan.x = -minX * S.zoom + (rect.width  - (maxX - minX) * S.zoom) / 2;
+  S.pan.y = -minY * S.zoom + (rect.height - (maxY - minY) * S.zoom) / 2;
+  applyVP();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PROPERTIES PANEL
+═══════════════════════════════════════════════════════════ */
+const BADGE_COLORS = {
+  casePlanModel: '#388bfd', stage: '#3fb950',
+  humanTask: '#e3b341', caseTask: '#a371f7', processTask: '#58a6ff', decisionTask: '#f85149',
+  milestone: '#3fb950', sentry: '#f85149',
+  timerEvent: '#e3b341', userEvent: '#a371f7',
+};
+
+function showProps() {
+  const body = document.getElementById('props-body');
+  const n = S.nodes.find(n => n.id === S.sel);
+  const e = S.edges.find(e => e.id === S.sel);
+
+  if (!S.sel || (!n && !e)) {
+    body.innerHTML = '<p class="hint">Select an element to view and edit its properties.</p>';
+    return;
+  }
+
+  if (e) {
+    const clr = { entry: '#3fb950', exit: '#f85149', onpart: '#8b949e' }[e.type] || '#8b949e';
+    const TRANSITIONS = ['close','complete','create','disable','enable','exit','fault','manualStart','occur','parentResume','parentSuspend','reactivate','reenable','resume','start','suspend','terminate'];
+    const opExtra = e.type === 'onpart' ? `
+      <div class="pg"><div class="pl">Standard Event</div>
+        <select class="ps" onchange="setEdgeProp('${e.id}','standardEvent',this.value)">
+          ${TRANSITIONS.map(t => `<option ${(e.standardEvent||'complete')===t?'selected':''} value="${t}">${t}</option>`).join('')}
+        </select></div>` : '';
+    const fromLabel = e.type === 'onpart' ? 'From (Plan Item)' : 'From (Sentry)';
+    const toLabel   = e.type === 'onpart' ? 'To (Sentry)'     : 'To (Plan Item)';
+    body.innerHTML = `
+      <span class="badge" style="background:${clr}22;color:${clr};border:1px solid ${clr}44">${e.type}</span>
+      <div class="pg"><div class="pl">ID</div><input class="pi" value="${esc(e.id)}" readonly></div>
+      <div class="pg"><div class="pl">${fromLabel}</div><input class="pi" value="${esc(e.src)}" readonly></div>
+      <div class="pg"><div class="pl">${toLabel}</div><input class="pi" value="${esc(e.tgt)}" readonly></div>
+      ${opExtra}`;
+    return;
+  }
+
+  const d = DEFS[n.type];
+  const clr = BADGE_COLORS[n.type] || '#8b949e';
+  let html = `
+    <span class="badge" style="background:${clr}22;color:${clr};border:1px solid ${clr}44">${n.type}</span>
+    <div class="pg"><div class="pl">ID</div><input class="pi" value="${esc(n.id)}" readonly></div>
+    <div class="pg"><div class="pl">Name</div><input class="pi" value="${esc(n.name)}" oninput="setNodeProp('${n.id}','name',this.value)"></div>`;
+
+  // Type-specific fields
+  if (n.type === 'humanTask') {
+    html += `
+      <div class="pg"><div class="pl">Performer Role Ref</div><input class="pi" value="${esc(n.props.performerRef)}" oninput="setNodeProp('${n.id}','performerRef',this.value)" placeholder="Role ID"></div>
+      <div class="pg"><label class="pc"><input type="checkbox" ${n.props.isBlocking !== false ? 'checked' : ''} onchange="setNodeProp('${n.id}','isBlocking',this.checked)"> Blocking</label></div>`;
+  }
+  if (n.type === 'caseTask') {
+    html += `
+      <div class="pg"><div class="pl">Case Ref</div><input class="pi" value="${esc(n.props.caseRef)}" oninput="setNodeProp('${n.id}','caseRef',this.value)" placeholder="Case ID"></div>
+      <div class="pg"><div class="pl">Case Binding</div>
+        <select class="ps" onchange="setNodeProp('${n.id}','caseBinding',this.value)">
+          <option value="">— none —</option>
+          ${['latest','deployment','version'].map(v => `<option ${n.props.caseBinding===v?'selected':''} value="${v}">${v}</option>`).join('')}
+        </select></div>`;
+  }
+  if (n.type === 'processTask') {
+    html += `<div class="pg"><div class="pl">Process Ref</div><input class="pi" value="${esc(n.props.processRef)}" oninput="setNodeProp('${n.id}','processRef',this.value)" placeholder="Process ID"></div>`;
+  }
+  if (n.type === 'decisionTask') {
+    html += `<div class="pg"><div class="pl">Decision Ref</div><input class="pi" value="${esc(n.props.decisionRef)}" oninput="setNodeProp('${n.id}','decisionRef',this.value)" placeholder="Decision ID"></div>`;
+  }
+  if (n.type === 'timerEvent') {
+    html += `<div class="pg"><div class="pl">Timer Expression</div><input class="pi" value="${esc(n.props.timerExpr)}" oninput="setNodeProp('${n.id}','timerExpr',this.value)" placeholder="e.g. PT1H"></div>`;
+  }
+  if (n.type === 'userEvent') {
+    html += `<div class="pg"><div class="pl">Authorized Role Refs</div><input class="pi" value="${esc(n.props.roleRefs)}" oninput="setNodeProp('${n.id}','roleRefs',this.value)" placeholder="Comma-separated role IDs"></div>`;
+  }
+  if (n.type === 'sentry') {
+    html += `<div class="pg"><div class="pl">IfPart Condition</div><input class="pi" value="${esc(n.props.ifPart)}" oninput="setNodeProp('${n.id}','ifPart',this.value)" placeholder="FEEL expression"></div>`;
+  }
+  if (n.type === 'casePlanModel' || n.type === 'stage') {
+    html += `<div class="pg"><label class="pc"><input type="checkbox" ${n.props.autoComplete?'checked':''} onchange="setNodeProp('${n.id}','autoComplete',this.checked)"> Auto Complete</label></div>`;
+  }
+
+  html += `
+    <div class="pdiv"></div>
+    <div class="pg"><div class="pl">Documentation</div>
+      <textarea class="pi" rows="3" style="resize:vertical" oninput="setNodeProp('${n.id}','doc',this.value)">${esc(n.props.doc)}</textarea></div>
+    <div class="pdiv"></div>
+    <div class="pg"><div class="pl">Width / Height</div>
+      <div style="display:flex;gap:5px">
+        <input class="pi" type="number" value="${n.w}" style="width:48%" oninput="resizeNode('${n.id}','w',+this.value)">
+        <input class="pi" type="number" value="${n.h}" style="width:48%" oninput="resizeNode('${n.id}','h',+this.value)">
+      </div></div>`;
+
+  body.innerHTML = html;
+}
+
+function setNodeProp(id, prop, value) {
+  const n = S.nodes.find(n => n.id === id);
+  if (!n) return;
+  if (prop === 'name') { n.name = value; render(); }
+  else n.props[prop] = value;
+}
+
+function resizeNode(id, dim, val) {
+  const n = S.nodes.find(n => n.id === id);
+  if (!n || val < 20) return;
+  n[dim] = val;
+  render();
+}
+
+function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function setEdgeProp(id, prop, value) {
+  const e = S.edges.find(e => e.id === id);
+  if (e) e[prop] = value;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STATUS
+═══════════════════════════════════════════════════════════ */
+function status(msg) { document.getElementById('statusbar').textContent = msg; }
+
+/* ═══════════════════════════════════════════════════════════
+   JSON EXPORT
+═══════════════════════════════════════════════════════════ */
+function exportJSON() {
+  const json = buildJSON();
+  const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement('a'), { href: url, download: 'cmmn-model.json' });
+  a.click();
+  URL.revokeObjectURL(url);
+  status('Exported cmmn-model.json');
+}
+
+// Maps modeler node types to CMMN 1.1 spec type names
+const TYPE_NAMES = {
+  humanTask: 'humanTask', caseTask: 'caseTask', processTask: 'processTask',
+  decisionTask: 'decisionTask', milestone: 'milestone', stage: 'stage',
+  timerEvent: 'timerEventListener', userEvent: 'userEventListener',
+};
+
+// Maps modeler node types to engine ElementType enum (TASK / STAGE / MILESTONE)
+const ENGINE_ELEMENT_TYPE = {
+  humanTask: 'TASK', caseTask: 'TASK', processTask: 'TASK', decisionTask: 'TASK',
+  milestone: 'MILESTONE', stage: 'STAGE', timerEvent: 'TASK', userEvent: 'TASK',
+};
+
+function buildJSON() {
+  const cpm = S.nodes.find(n => n.type === 'casePlanModel');
+  const defsId = 'defs_' + (cpm ? cpm.id : uid('d'));
+  const defs = {
+    $schema: 'http://json-schema.org/draft-07/schema#',
+    id: defsId,
+    name: cpm ? cpm.name : 'CMMN Model',
+    targetNamespace: 'http://example.com/cmmn',
+    caseModels: [],
+    cmmndi: { cmmnDiagrams: [] },
+  };
+
+  if (!cpm) return defs;
+
+  // Deduplicate edges: keep only one per (src, tgt, type)
+  const seen = new Set();
+  const uniqueEdges = S.edges.filter(e => {
+    const key = `${e.src}|${e.tgt}|${e.type}`;
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  });
+
+  // Sentries — include onParts built from 'onpart' edges targeting each sentry
+  const sentryNodes = S.nodes.filter(n => n.type === 'sentry');
+  const sentries = sentryNodes.map(s => {
+    const obj = { id: s.id, name: s.name };
+    const ops = uniqueEdges.filter(e => e.type === 'onpart' && e.tgt === s.id);
+    if (ops.length) {
+      obj.onParts = ops.map(e => ({
+        id: 'op_' + e.id,
+        sourceRef: e.src,
+        standardEvent: e.standardEvent || 'complete',
+      }));
+    }
+    if (s.props.ifPart) obj.ifPart = { condition: { body: s.props.ifPart } };
+    return obj;
+  });
+
+  // Plan item definitions + plan items
+  const planItemDefs = [];
+  const planItems = [];
+  const defNodes = S.nodes.filter(n => n.type !== 'casePlanModel' && n.type !== 'sentry');
+
+  for (const n of defNodes) {
+    const defId = 'def_' + n.id;
+    // type discriminator required by CMMN engines
+    const def = { id: defId, name: n.name, type: TYPE_NAMES[n.type] || n.type };
+
+    if (n.type === 'humanTask') {
+      def.isBlocking = n.props.isBlocking !== false; // default true
+      if (n.props.performerRef) def.performerRef = n.props.performerRef;
+    } else if (n.type === 'caseTask') {
+      if (n.props.caseRef)    def.caseRef    = n.props.caseRef;
+      if (n.props.caseBinding) def.caseBinding = n.props.caseBinding;
+    } else if (n.type === 'processTask') {
+      if (n.props.processRef) def.processRef = n.props.processRef;
+    } else if (n.type === 'decisionTask') {
+      if (n.props.decisionRef) def.decisionRef = n.props.decisionRef;
+    } else if (n.type === 'timerEvent') {
+      if (n.props.timerExpr) def.timerExpression = { body: n.props.timerExpr };
+    } else if (n.type === 'userEvent') {
+      def.authorizedRoleRef = n.props.roleRefs ? n.props.roleRefs.split(',').map(s => s.trim()) : [];
+    } else if (n.type === 'stage') {
+      def.autoComplete = !!n.props.autoComplete;
+      def.planItems = []; def.planItemDefinitions = []; def.sentries = [];
+    }
+    if (n.props.doc) def.documentation = { text: n.props.doc };
+    planItemDefs.push(def);
+
+    const pi = {
+      id: n.id, name: n.name, definitionRef: defId,
+      entryCriteria: uniqueEdges.filter(e => e.tgt === n.id && e.type === 'entry').map(e => ({ id: 'ec_' + e.id, sentryRef: e.src })),
+      exitCriteria:  uniqueEdges.filter(e => e.tgt === n.id && e.type === 'exit' ).map(e => ({ id: 'xc_' + e.id, sentryRef: e.src })),
+    };
+    if (!pi.entryCriteria.length) delete pi.entryCriteria;
+    if (!pi.exitCriteria.length)  delete pi.exitCriteria;
+    planItems.push(pi);
+  }
+
+  const casePlanModel = {
+    id: cpm.id, name: cpm.name,
+    autoComplete: !!cpm.props.autoComplete,
+    planItems, planItemDefinitions: planItemDefs, sentries,
+  };
+  const exitCriteria = uniqueEdges.filter(e => e.tgt === cpm.id && e.type === 'exit').map(e => ({ id: 'xc_' + e.id, sentryRef: e.src }));
+  if (exitCriteria.length) casePlanModel.exitCriteria = exitCriteria;
+
+  defs.caseModels.push({ id: 'case_' + cpm.id, name: cpm.name, casePlanModel });
+
+  // CMMNDI
+  const diag = { id: 'diagram_1', cmmnElementRef: 'case_' + cpm.id, diagramElements: [] };
+  for (const n of S.nodes) {
+    diag.diagramElements.push({ id: 'shape_' + n.id, cmmnElementRef: n.id, bounds: { x: n.x, y: n.y, width: n.w, height: n.h } });
+  }
+  for (const e of uniqueEdges) {
+    const src = S.nodes.find(n => n.id === e.src), tgt = S.nodes.find(n => n.id === e.tgt);
+    if (src && tgt) {
+      diag.diagramElements.push({
+        id: 'edge_' + e.id, cmmnElementRef: e.id,
+        sourceCMMNElementRef: 'shape_' + e.src,
+        targetCMMNElementRef: 'shape_' + e.tgt,
+        waypoints: [nodeCenter(src), nodeCenter(tgt)],
+      });
+    }
+  }
+  defs.cmmndi.cmmnDiagrams.push(diag);
+
+  // ── Engine-compatible flat planItems at root ─────────────────────────────
+  // The case_management_headless engine reads jsonDefinition.planItems directly.
+  // It ignores caseModels/sentries/planItemDefinitions and uses:
+  //   planItems[].elementId, elementType, entryCriteria[].ifPart.sourceElementId,
+  //   entryCriteria[].ifPart.standardEvent (must match PlanItemState: "COMPLETED" etc.)
+  //
+  // Sentry chain:  Task A --(onpart)--> Sentry --(entry)--> Task B
+  // compiles to:   Task B.entryCriteria[].ifPart = { sourceElementId: "taskA", standardEvent: "COMPLETED" }
+  defs.planItems = defNodes.map(n => {
+    const item = {
+      id:          n.id,
+      elementId:   n.id,
+      elementType: ENGINE_ELEMENT_TYPE[n.type] || 'TASK',
+      name:        n.name,
+    };
+
+    // For each entry-criterion edge pointing to this node, walk back through
+    // the sentry to find the onpart source — that becomes ifPart.sourceElementId.
+    const entryCrits = uniqueEdges.filter(e => e.tgt === n.id && e.type === 'entry');
+    const compiled = [];
+    for (const ec of entryCrits) {
+      const onparts = uniqueEdges.filter(e => e.type === 'onpart' && e.tgt === ec.src);
+      for (const op of onparts) {
+        compiled.push({
+          ifPart: {
+            sourceElementId: op.src,
+            standardEvent: 'COMPLETED', // engine PlanItemState enum value
+          },
+        });
+      }
+      // If no onpart exists for the sentry yet, emit a direct sentryRef for clarity
+      if (!onparts.length) {
+        compiled.push({ sentryRef: ec.src, ifPart: null });
+      }
+    }
+    if (compiled.length) item.entryCriteria = compiled;
+
+    return item;
+  });
+
+  return defs;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   JSON IMPORT
+═══════════════════════════════════════════════════════════ */
+function importJSON() {
+  const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.json' });
+  inp.onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try { loadJSON(JSON.parse(ev.target.result)); status('Imported JSON'); }
+      catch(ex) { alert('Parse error: ' + ex.message); }
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+function guessType(def) {
+  if (def.timerExpression !== undefined) return 'timerEvent';
+  if (def.authorizedRoleRef !== undefined) return 'userEvent';
+  if (def.caseRef !== undefined || def.caseBinding !== undefined) return 'caseTask';
+  if (def.processRef !== undefined) return 'processTask';
+  if (def.decisionRef !== undefined) return 'decisionTask';
+  if (def.autoComplete !== undefined && Array.isArray(def.planItems)) return 'stage';
+  if (def.defaultControl !== undefined && !Array.isArray(def.planItems)) return 'milestone';
+  return 'humanTask';
+}
+
+function loadJSON(json) {
+  S.nodes = []; S.edges = []; S.sel = null; S._nid = 100;
+
+  const diag = json.cmmndi?.cmmnDiagrams?.[0];
+  const shapeMap = {};
+  if (diag) {
+    for (const el of (diag.diagramElements || [])) {
+      if (el.bounds) shapeMap[el.cmmnElementRef] = el.bounds;
+    }
+  }
+
+  for (const cm of (json.caseModels || [])) {
+    const cpm = cm.casePlanModel; if (!cpm) continue;
+    const cpmB = shapeMap[cpm.id] || { x: 40, y: 40, width: 520, height: 340 };
+    S.nodes.push({ id: cpm.id, type: 'casePlanModel', name: cpm.name || 'Case Plan Model', x: cpmB.x, y: cpmB.y, w: cpmB.width, h: cpmB.height, props: { autoComplete: cpm.autoComplete } });
+
+    let autoX = cpmB.x + 40, autoY = cpmB.y + 60;
+    const getPos = id => {
+      const b = shapeMap[id];
+      if (b) return { x: b.x, y: b.y, w: b.width, h: b.height };
+      const p = { x: autoX, y: autoY };
+      autoX += 160; if (autoX > cpmB.x + 460) { autoX = cpmB.x + 40; autoY += 90; }
+      return p;
+    };
+
+    for (const s of (cpm.sentries || [])) {
+      const pos = getPos(s.id);
+      S.nodes.push({ id: s.id, type: 'sentry', name: s.name || 'Sentry', x: pos.x, y: pos.y, w: pos.w || 44, h: pos.h || 44,
+        props: { ifPart: s.ifPart?.condition?.body || '' } });
+    }
+
+    for (const pi of (cpm.planItems || [])) {
+      const def = (cpm.planItemDefinitions || []).find(d => d.id === pi.definitionRef);
+      const type = def ? guessType(def) : 'humanTask';
+      const d = DEFS[type];
+      const pos = getPos(pi.id);
+      S.nodes.push({ id: pi.id, type, name: pi.name || def?.name || type, x: pos.x, y: pos.y, w: pos.w || d.w, h: pos.h || d.h, props: {} });
+      for (const ec of (pi.entryCriteria || [])) S.edges.push({ id: uid('edge'), type: 'entry', src: ec.sentryRef, tgt: pi.id });
+      for (const xc of (pi.exitCriteria  || [])) S.edges.push({ id: uid('edge'), type: 'exit',  src: xc.sentryRef, tgt: pi.id });
+    }
+    for (const xc of (cpm.exitCriteria || [])) S.edges.push({ id: uid('edge'), type: 'exit', src: xc.sentryRef, tgt: cpm.id });
+  }
+
+  render();
+  fitAll();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NEW MODEL
+═══════════════════════════════════════════════════════════ */
+function newModel() {
+  if (S.nodes.length && !confirm('Start a new model? Unsaved changes will be lost.')) return;
+  S.nodes = []; S.edges = []; S.sel = null; S._nid = 1;
+  S.pan = { x: 40, y: 40 }; S.zoom = 1;
+  applyVP(); render(); showProps();
+  // Add a default CasePlanModel
+  addNode('casePlanModel');
+  status('New model · Add elements from the palette on the left');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   KEYBOARD
+═══════════════════════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  const active = document.activeElement;
+  if (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA') return;
+  if (e.key === 'Delete' || e.key === 'Backspace') deleteSelected();
+  if (e.key === 'Escape') { S.connSrc = null; hidePreview(); setMode('select'); }
+  if (e.key === '1') setMode('select');
+  if (e.key === '2') setMode('onpart');
+  if (e.key === '3') setMode('entry');
+  if (e.key === '4') setMode('exit');
+});
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════════ */
+applyVP();
+newModel();
+</script>
+</body>
+</html>
